@@ -141,13 +141,6 @@ def home():
   </div>
 </section>
 
-<div class="marq" aria-hidden="true">
-  <div class="marq-in">
-    <span>Created by an artist</span><span>Designed for artists</span><span>Fashion meets function</span><span>Without compromise</span><span>The art of being ready</span>
-    <span>Created by an artist</span><span>Designed for artists</span><span>Fashion meets function</span><span>Without compromise</span><span>The art of being ready</span>
-  </div>
-</div>
-
 <section class="sec light" id="collection">
   <div class="wrap">
     <div class="fits">
