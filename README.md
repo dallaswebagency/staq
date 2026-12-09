@@ -14,3 +14,9 @@ Static ecommerce concept for SLAQS Originals, built from the V4 website storyboa
 - Prices (GBP), ratings and reviews are sample placeholder values, labelled as such on the pages.
 - Newsletter forms validate client-side only. Connect to the email platform / WooCommerce on build.
 - Imagery is the V4 concept (AI) imagery, to be replaced with approved photography.
+
+
+## Versions
+- Root: V1, rounded shop-first look.
+- `v2/`: dark editorial look (black, cream, gold).
+- `v3/`: V1 layout in the V2 palette with more red.
