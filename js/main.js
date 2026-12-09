@@ -28,7 +28,10 @@
   var RK='slaqs-ratings',mem={};
   function rl(){try{return JSON.parse(localStorage.getItem(RK))||{}}catch(e){return mem}}
   function rsv(o){mem=o;try{localStorage.setItem(RK,JSON.stringify(o))}catch(e){}}
-  function rstat(id){var a=rl()[id]||[],s=0,c=[0,0,0,0,0,0];a.forEach(function(x){s+=x.r;c[x.r]++});return{n:a.length,avg:a.length?s/a.length:0,c:c,a:a}}
+  // placeholder sample ratings for the design preview (replace with real data at launch)
+  var SEED={signature:[0,0,1,2,9,36],flare:[0,0,1,2,6,22],brush:[0,0,1,2,13,71],bag:[0,0,1,3,9,41],roll:[0,0,1,2,6,20]};
+  var SAMPLES={signature:[{r:5,t:'Holds everything I need',b:'Brushes, a spare palette and my phone all fit without bulk. Comfortable through a 12 hour call.',n:'Sample reviewer',d:1764000000000},{r:5,t:'Moves with me',b:'The stretch is excellent and the knee panels stay put when I crouch.',n:'Sample reviewer',d:1763400000000},{r:4,t:'Great fit',b:'Love the belt. Would like a few more pocket options.',n:'Sample reviewer',d:1762800000000}]};
+  function rstat(id){var a=rl()[id]||[],sd=SEED[id]||[0,0,0,0,0,0],c=sd.slice(),n=0,t=0,k;a.forEach(function(x){c[x.r]++});for(k=1;k<=5;k++){n+=c[k];t+=c[k]*k}return{n:n,avg:n?t/n:0,c:c,a:a.concat((SAMPLES[id]||[]).map(function(x){var y={};for(var z in x)y[z]=x[z];y.sample=true;return y}))}}
   function rate(id,v,ex){var o=rl(),a=(o[id]||[]).filter(function(x){return !x.own});var e={r:v,own:true,d:Date.now()};if(ex){e.n=ex.n;e.t=ex.t;e.b=ex.b}a.push(e);o[id]=a;rsv(o);renderRatings()}
   function unrate(id){var o=rl();o[id]=(o[id]||[]).filter(function(x){return !x.own});rsv(o);renderRatings()}
   function starsEl(avg){var w=d.createElement('span');w.className='stars';w.setAttribute('aria-hidden','true');var a=d.createElement('span');a.textContent='★★★★★';var i=d.createElement('i');i.textContent='★★★★★';i.style.width=(avg/5*100)+'%';w.appendChild(a);w.appendChild(i);return w}
@@ -76,7 +79,7 @@
       var dt=d.createElement('time');dt.textContent=fdate(x.d);top.appendChild(dt);a.appendChild(top);
       if(x.t){var h=d.createElement('h4');h.textContent=x.t;a.appendChild(h)}
       if(x.b){var p=d.createElement('p');p.textContent=x.b;a.appendChild(p)}
-      var f=d.createElement('div');f.className='ri-foot';var n=d.createElement('span');n.textContent=(x.n||'Artist')+(x.own?' (you)':'');f.appendChild(n);
+      var f=d.createElement('div');f.className='ri-foot';var n=d.createElement('span');n.textContent=(x.n||'Artist')+(x.own?' (you)':'')+(x.sample?' \u00b7 sample review':'');f.appendChild(n);
       if(x.own){var rm=d.createElement('button');rm.type='button';rm.textContent='Remove my review';rm.addEventListener('click',function(){unrate(id)});f.appendChild(rm)}
       a.appendChild(f);list.appendChild(a)
     })

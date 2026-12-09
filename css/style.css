@@ -592,3 +592,8 @@ body[data-page="home"] .ftr-join{display:none}
 .hdr .srch .wrap{display:block;height:auto}
 .hdr .mega-in{align-items:start;justify-content:normal}
 @media (max-width:640px){.bar-l a{display:none}.bar-l{justify-content:center}}
+
+.meta-line .price{font-family:var(--serif);font-size:1.6rem;font-weight:500;color:var(--ink)}
+.meta-line .ph{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);border:1px solid rgba(14,12,13,.25);padding:3px 8px}
+.pp{font-family:var(--serif);font-size:1.5rem!important;letter-spacing:0!important;text-transform:none!important;font-weight:500!important;padding-top:2px!important}
+.tile .cap .pr{font-family:var(--serif);font-size:1.25rem;letter-spacing:0;text-transform:none;font-weight:500}

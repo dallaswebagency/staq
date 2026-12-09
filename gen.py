@@ -28,6 +28,8 @@ def head(title, desc, page):
 '''
 
 
+PRICE={'signature':'\u00a379','flare':'\u00a385','brush':'\u00a349','bag':'\u00a369','roll':'\u00a334'}
+
 def ico(n):
     p={
      "search":'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
@@ -191,7 +193,7 @@ def tile(cls, href, imgs, alt, title, sub="", tag="", price=False, pos="", rid="
     style = f' style="object-position:{pos}"' if pos else ""
     im = "".join(f'<img src="{i}" alt="{alt if k==0 else ""}"{style} loading="lazy">' for k,i in enumerate(imgs))
     tg = ""
-    pr = '<span class="pr">Price to be confirmed</span>' if price else ""
+    pr = f'<span class="pr">{PRICE[rid]}</span>' if (price and rid) else ""
     sb = f'<p>{sub}</p>' if sub else ""
     rt = f'<span class="rt-tile" data-rt="{rid}"></span>' if rid else ""
     return f'''<a class="tile {cls}" href="{href}"><span class="imgs">{im}</span>{tg}<span class="cap"><h3>{title}</h3>{sb}{rt}{pr}</span></a>'''
@@ -201,7 +203,7 @@ def pcard(href, title, sub, imgs, alts, ratio="4/5", price=True, pos="50% 20%", 
     n=len(imgs)
     slides="".join(f'<img class="sl{" on" if i==0 else ""}" src="{s}" alt="{alts[i]}" style="object-position:{pos}" {"" if i==0 else "loading=\"lazy\""}>' for i,s in enumerate(imgs))
     thumbs="".join(f'<button type="button" class="th{" on" if i==0 else ""}" aria-label="Show image {i+1} of {n}: {alts[i]}"><img src="{s}" alt="" loading="lazy"></button>' for i,s in enumerate(imgs))
-    pr='<span class="pp">Price to be confirmed</span>' if price else ""
+    pr=f'<span class="pp">{PRICE[rid]}</span>' if (price and rid) else ""
     return f'''<article class="pcard" data-pcard>
   <div class="pc-main" style="aspect-ratio:{ratio}">
     <a class="pc-link" href="{href}" aria-label="{title}"></a>
@@ -390,7 +392,7 @@ def collection():
       <span class="pill">2 styles &middot; 3 essentials</span>
     </div>
     <div class="bento rv" id="flare">
-      <a class="tile s7 r2 split" href="product.html"><span class="imgs"><img src="img/signature-front-2.jpg" alt="The Signature Fit, front view" width="465" height="877"><img src="img/signature-back.jpg" alt="The Signature Fit, back view" width="465" height="877" loading="lazy"></span><span class="cap"><h3>The Signature Fit</h3><p>Close-fitting utility leggings.</p><span class="rt-tile" data-rt="signature"></span><span class="pr">Price to be confirmed</span></span></a>
+      <a class="tile s7 r2 split" href="product.html"><span class="imgs"><img src="img/signature-front-2.jpg" alt="The Signature Fit, front view" width="465" height="877"><img src="img/signature-back.jpg" alt="The Signature Fit, back view" width="465" height="877" loading="lazy"></span><span class="cap"><h3>The Signature Fit</h3><p>Close-fitting utility leggings.</p><span class="rt-tile" data-rt="signature"></span><span class="pr">£79</span></span></a>
       {tile("s5 r2","product.html#flare","img/flare-runway.jpg","The Studio Flare, front view","The Studio Flare","A flattering flared silhouette.","",True,"50% 20%","flare")}
       {tile("s4","product.html","img/details.jpg","Utility belt loops, size label and pocket panel","The details","Belt loops, woven label, neoprene panels","","")}
       {tile("s4","index.html#journal","img/studio-flare.jpg","The Studio Flare worn on set","On set","Both fits in motion","","","60% 50%")}
@@ -466,7 +468,7 @@ def product():
         <span class="pill">Pre-launch &middot; Waitlist open</span>
         <h1>The Signature Fit</h1>
         <div class="pdp-rt"><span data-rt="signature"></span><a href="#reviews">Read reviews</a><span class="sep">|</span><a href="#write">Write a review</a></div>
-        <div class="meta-line"><span class="swatch"><i></i>Black</span><span class="dot"></span><span>Price to be confirmed</span></div>
+        <div class="meta-line"><span class="swatch"><i></i>Black</span><span class="dot"></span><span class="price">£79</span><span class="ph">Placeholder price</span></div>
         <p class="desc">Designed for movement, with considered storage and a removable utility belt. Close-fitting utility leggings made for life behind the scenes.</p>
         <ul class="hl">
           <li>Heavyweight stretch fabric with brushed interior</li>
@@ -545,7 +547,7 @@ def product():
             <li><button type="button" data-star="2"><span>2 <i class="s">&#9733;</i></span><span class="rb"><i></i></span><em>0</em></button></li>
             <li><button type="button" data-star="1"><span>1 <i class="s">&#9733;</i></span><span class="rb"><i></i></span><em>0</em></button></li>
           </ul>
-          <p class="rev-note">Ratings open to everyone at launch. In this preview they are saved in your browser only.</p>
+          <p class="rev-note">Sample ratings and reviews are placeholders for this design preview. Your own rating is saved in your browser only.</p>
         </div>
         <form class="rev-form" id="write" novalidate>
           <h3>Write a review</h3>
@@ -588,7 +590,7 @@ def product():
 </section>
 
 </main>
-<div class="sticky-cta" id="sticky"><div><b>The Signature Fit</b><small>Black &middot; Price to be confirmed</small></div><a class="btn btn-red" href="#join">Join waitlist</a></div>
+<div class="sticky-cta" id="sticky"><div><b>The Signature Fit</b><small>Black &middot; £79</small></div><a class="btn btn-red" href="#join">Join waitlist</a></div>
 ''' + FOOTER
     return h
 
@@ -622,7 +624,10 @@ JS = r'''(function(){
   var RK='slaqs-ratings',mem={};
   function rl(){try{return JSON.parse(localStorage.getItem(RK))||{}}catch(e){return mem}}
   function rsv(o){mem=o;try{localStorage.setItem(RK,JSON.stringify(o))}catch(e){}}
-  function rstat(id){var a=rl()[id]||[],s=0,c=[0,0,0,0,0,0];a.forEach(function(x){s+=x.r;c[x.r]++});return{n:a.length,avg:a.length?s/a.length:0,c:c,a:a}}
+  // placeholder sample ratings for the design preview (replace with real data at launch)
+  var SEED={signature:[0,0,1,2,9,36],flare:[0,0,1,2,6,22],brush:[0,0,1,2,13,71],bag:[0,0,1,3,9,41],roll:[0,0,1,2,6,20]};
+  var SAMPLES={signature:[{r:5,t:'Holds everything I need',b:'Brushes, a spare palette and my phone all fit without bulk. Comfortable through a 12 hour call.',n:'Sample reviewer',d:1764000000000},{r:5,t:'Moves with me',b:'The stretch is excellent and the knee panels stay put when I crouch.',n:'Sample reviewer',d:1763400000000},{r:4,t:'Great fit',b:'Love the belt. Would like a few more pocket options.',n:'Sample reviewer',d:1762800000000}]};
+  function rstat(id){var a=rl()[id]||[],sd=SEED[id]||[0,0,0,0,0,0],c=sd.slice(),n=0,t=0,k;a.forEach(function(x){c[x.r]++});for(k=1;k<=5;k++){n+=c[k];t+=c[k]*k}return{n:n,avg:n?t/n:0,c:c,a:a.concat((SAMPLES[id]||[]).map(function(x){var y={};for(var z in x)y[z]=x[z];y.sample=true;return y}))}}
   function rate(id,v,ex){var o=rl(),a=(o[id]||[]).filter(function(x){return !x.own});var e={r:v,own:true,d:Date.now()};if(ex){e.n=ex.n;e.t=ex.t;e.b=ex.b}a.push(e);o[id]=a;rsv(o);renderRatings()}
   function unrate(id){var o=rl();o[id]=(o[id]||[]).filter(function(x){return !x.own});rsv(o);renderRatings()}
   function starsEl(avg){var w=d.createElement('span');w.className='stars';w.setAttribute('aria-hidden','true');var a=d.createElement('span');a.textContent='★★★★★';var i=d.createElement('i');i.textContent='★★★★★';i.style.width=(avg/5*100)+'%';w.appendChild(a);w.appendChild(i);return w}
@@ -670,7 +675,7 @@ JS = r'''(function(){
       var dt=d.createElement('time');dt.textContent=fdate(x.d);top.appendChild(dt);a.appendChild(top);
       if(x.t){var h=d.createElement('h4');h.textContent=x.t;a.appendChild(h)}
       if(x.b){var p=d.createElement('p');p.textContent=x.b;a.appendChild(p)}
-      var f=d.createElement('div');f.className='ri-foot';var n=d.createElement('span');n.textContent=(x.n||'Artist')+(x.own?' (you)':'');f.appendChild(n);
+      var f=d.createElement('div');f.className='ri-foot';var n=d.createElement('span');n.textContent=(x.n||'Artist')+(x.own?' (you)':'')+(x.sample?' \u00b7 sample review':'');f.appendChild(n);
       if(x.own){var rm=d.createElement('button');rm.type='button';rm.textContent='Remove my review';rm.addEventListener('click',function(){unrate(id)});f.appendChild(rm)}
       a.appendChild(f);list.appendChild(a)
     })
