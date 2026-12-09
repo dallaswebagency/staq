@@ -13,6 +13,7 @@ def head(title, desc, page):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta name="claude:search" content="Pre-launch ecommerce website concept for SLAQS Originals, a professional clothing and accessories brand for makeup artists. Browse the home, collection and product pages, and join the waitlist. Dark and cream editorial design with red accents, serif headings and utility-legging product photography.">
 <meta name="theme-color" content="#0e0c0d">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
