@@ -24,6 +24,103 @@
       m.textContent='';f.classList.add('done');
     });
   });
+  // ratings
+  var RK='slaqs-ratings',mem={};
+  function rl(){try{return JSON.parse(localStorage.getItem(RK))||{}}catch(e){return mem}}
+  function rsv(o){mem=o;try{localStorage.setItem(RK,JSON.stringify(o))}catch(e){}}
+  function rstat(id){var a=rl()[id]||[],s=0,c=[0,0,0,0,0,0];a.forEach(function(x){s+=x.r;c[x.r]++});return{n:a.length,avg:a.length?s/a.length:0,c:c,a:a}}
+  function rate(id,v,ex){var o=rl(),a=(o[id]||[]).filter(function(x){return !x.own});var e={r:v,own:true,d:Date.now()};if(ex){e.n=ex.n;e.t=ex.t;e.b=ex.b}a.push(e);o[id]=a;rsv(o);renderRatings()}
+  function unrate(id){var o=rl();o[id]=(o[id]||[]).filter(function(x){return !x.own});rsv(o);renderRatings()}
+  function starsEl(avg){var w=d.createElement('span');w.className='stars';w.setAttribute('aria-hidden','true');var a=d.createElement('span');a.textContent='★★★★★';var i=d.createElement('i');i.textContent='★★★★★';i.style.width=(avg/5*100)+'%';w.appendChild(a);w.appendChild(i);return w}
+  function rlabel(s){return s.n?s.avg.toFixed(1)+' · '+s.n+(s.n===1?' rating':' ratings'):'No ratings yet'}
+  function renderRatings(){
+    [].forEach.call(d.querySelectorAll('[data-rt]'),function(el){
+      var id=el.getAttribute('data-rt'),s=rstat(id),it=el.hasAttribute('data-rt-int'),own=0;
+      s.a.forEach(function(x){if(x.own)own=x.r});
+      el.textContent='';
+      var row=d.createElement('span');row.className='rt-row';
+      if(it){
+        var grp=d.createElement('span');grp.className='rt-pick';grp.setAttribute('role','group');grp.setAttribute('aria-label','Rate this product');
+        for(var i=1;i<=5;i++){(function(i){var b=d.createElement('button');b.type='button';b.className='sb'+(i<=Math.round(own||s.avg)?' on':'');b.setAttribute('aria-label','Rate '+i+' out of 5');b.textContent='★';
+          b.addEventListener('mouseenter',function(){grp.classList.add('hov');[].forEach.call(grp.children,function(c,k){c.classList.toggle('hv',k<i)})});
+          b.addEventListener('focus',function(){grp.classList.add('hov');[].forEach.call(grp.children,function(c,k){c.classList.toggle('hv',k<i)})});
+          b.addEventListener('click',function(){rate(id,i)});grp.appendChild(b)})(i)}
+        var clr=function(){grp.classList.remove('hov');[].forEach.call(grp.children,function(c){c.classList.remove('hv')})};
+        grp.addEventListener('mouseleave',clr);grp.addEventListener('focusout',clr);
+        row.appendChild(grp)
+      }else{row.appendChild(starsEl(s.avg))}
+      var t=d.createElement('span');t.className='rt-txt';
+      t.textContent=it?(own?('You rated '+own+' of 5 · '+rlabel(s)):(s.n?rlabel(s):'Be the first to rate')):rlabel(s);
+      row.appendChild(t);el.appendChild(row)
+    });
+    renderReviews()
+  }
+  var rvs=d.getElementById('reviews'),filt=0,sort='new';
+  function fdate(t){try{return new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}catch(e){return''}}
+  function renderReviews(){
+    if(!rvs)return;
+    var id=rvs.getAttribute('data-reviews'),s=rstat(id);
+    rvs.querySelector('[data-avg]').textContent=s.n?s.avg.toFixed(1):'0.0';
+    var bs=rvs.querySelector('[data-big-stars]');bs.textContent='';bs.appendChild(starsEl(s.avg));
+    rvs.querySelector('[data-count]').textContent=s.n?(s.n+(s.n===1?' rating':' ratings')):'No ratings yet';
+    [].forEach.call(rvs.querySelectorAll('[data-star]'),function(r){var k=+r.getAttribute('data-star');r.querySelector('.rb i').style.width=(s.n?s.c[k]/s.n*100:0)+'%';r.querySelector('em').textContent=s.c[k];r.classList.toggle('act',filt===k);r.setAttribute('aria-pressed',filt===k)});
+    var items=s.a.filter(function(x){return(x.t||x.b)&&(!filt||x.r===filt)});
+    items.sort(function(a,b){return sort==='hi'?b.r-a.r:sort==='lo'?a.r-b.r:b.d-a.d});
+    var list=rvs.querySelector('[data-list]');list.textContent='';
+    var em=rvs.querySelector('[data-empty]');em.hidden=items.length>0;
+    em.textContent=filt?'No reviews with '+filt+' star'+(filt>1?'s':'')+' yet.':'No reviews yet. Be the first to share how the Signature Fit works for you.';
+    rvs.querySelector('[data-shown]').textContent=items.length?('Showing '+items.length+(items.length===1?' review':' reviews')):'';
+    items.forEach(function(x){
+      var a=d.createElement('article');a.className='rev-item';
+      var top=d.createElement('div');top.className='ri-top';top.appendChild(starsEl(x.r));
+      var dt=d.createElement('time');dt.textContent=fdate(x.d);top.appendChild(dt);a.appendChild(top);
+      if(x.t){var h=d.createElement('h4');h.textContent=x.t;a.appendChild(h)}
+      if(x.b){var p=d.createElement('p');p.textContent=x.b;a.appendChild(p)}
+      var f=d.createElement('div');f.className='ri-foot';var n=d.createElement('span');n.textContent=(x.n||'Artist')+(x.own?' (you)':'');f.appendChild(n);
+      if(x.own){var rm=d.createElement('button');rm.type='button';rm.textContent='Remove my review';rm.addEventListener('click',function(){unrate(id)});f.appendChild(rm)}
+      a.appendChild(f);list.appendChild(a)
+    })
+  }
+  if(rvs){
+    [].forEach.call(rvs.querySelectorAll('[data-star]'),function(r){r.addEventListener('click',function(){var k=+r.getAttribute('data-star');filt=filt===k?0:k;renderReviews()})});
+    rvs.querySelector('[data-sort]').addEventListener('change',function(e){sort=e.target.value;renderReviews()});
+    var rf=rvs.querySelector('.rev-form');
+    rf.addEventListener('submit',function(e){
+      e.preventDefault();
+      var v=rf.querySelector('input[name=r]:checked'),n=rf.n.value.trim(),t=rf.t.value.trim(),b=rf.b.value.trim(),m=rf.querySelector('.msg'),ok=rf.querySelector('.rev-ok');
+      ok.hidden=true;m.textContent='';
+      if(!v){m.textContent='Please choose a star rating.';return}
+      if(!b&&!t){m.textContent='Add a title or a few words about your experience.';return}
+      rate(rvs.getAttribute('data-reviews'),+v.value,{n:n,t:t,b:b});
+      rf.reset();ok.hidden=false
+    })
+  }
+  renderRatings();
+  // search
+  var sb=d.querySelector('.srch-btn'),sp=d.getElementById('srch');
+  if(sb&&sp){
+    var si=sp.querySelector('input'),sr=sp.querySelector('.srch-res');
+    var IDX=[['The Signature Fit','product.html','Close-fitting utility leggings'],['The Studio Flare','collection.html#flare','A flattering flared silhouette'],['Professional brush set','collection.html#essentials','Artist’s Essentials'],['Artist’s carry bag','collection.html#essentials','Artist’s Essentials'],['Roll-up brush organiser','collection.html#essentials','Artist’s Essentials'],['Ratings and reviews','product.html#reviews','What artists say'],['Our story','index.html#story','The woman behind the brand'],['Function meets fashion','index.html#innovation','Design details'],['Journal','index.html#journal','Behind the scenes'],['Join the waitlist','index.html#waitlist','Launch news']];
+    function showRes(q){q=q.trim().toLowerCase();sr.textContent='';var h=d.createElement('span');h.className='srch-h';h.textContent=q?'Results':'Popular';sr.appendChild(h);
+      var m=IDX.filter(function(x){return!q||(x[0]+' '+x[2]).toLowerCase().indexOf(q)>-1});
+      if(!m.length){var p=d.createElement('p');p.textContent='Nothing found. Try “fit”, “brush” or “story”.';sr.appendChild(p);return}
+      m.slice(0,6).forEach(function(x){var a=d.createElement('a');a.href=x[1];var b=d.createElement('b');b.textContent=x[0];var s=d.createElement('small');s.textContent=x[2];a.appendChild(b);a.appendChild(s);sr.appendChild(a)})}
+    function setS(o){sp.hidden=!o;sb.setAttribute('aria-expanded',o);if(o){showRes(si.value);si.focus()}}
+    sb.addEventListener('click',function(){setS(sp.hidden)});
+    si.addEventListener('input',function(){showRes(si.value)});
+    d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sp.hidden){setS(false);sb.focus()}});
+    d.addEventListener('click',function(e){if(!sp.hidden&&!e.target.closest('.srch')&&!e.target.closest('.srch-btn'))setS(false)});
+  }
+  // back to top
+  var tt=d.querySelector('.totop');if(tt)tt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+  // multi-image product cards
+  [].forEach.call(d.querySelectorAll('[data-pcard]'),function(c){
+    var sl=[].slice.call(c.querySelectorAll('.sl')),th=[].slice.call(c.querySelectorAll('.th')),ct=c.querySelector('.pc-count b'),i=0;
+    function go(n){i=(n+sl.length)%sl.length;sl.forEach(function(s,k){s.classList.toggle('on',k===i)});th.forEach(function(t,k){t.classList.toggle('on',k===i)});if(ct)ct.textContent=i+1}
+    th.forEach(function(t,k){t.addEventListener('click',function(){go(k)});t.addEventListener('mouseenter',function(){go(k)})});
+    c.querySelector('.prev').addEventListener('click',function(){go(i-1)});
+    c.querySelector('.next').addEventListener('click',function(){go(i+1)});
+  });
   // collection filter
   var chips=d.querySelectorAll('.chip');
   [].forEach.call(chips,function(c){c.addEventListener('click',function(){

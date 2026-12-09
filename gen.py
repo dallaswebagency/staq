@@ -27,82 +27,152 @@ def head(title, desc, page):
 <a class="skip" href="#main">Skip to content</a>
 '''
 
+
+def ico(n):
+    p={
+     "search":'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+     "heart":'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+     "ig":'<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".6"/>',
+     "yt":'<rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.5 9.5l4 2.5-4 2.5z"/>',
+     "fb":'<path d="M14 8h2V5h-2a3 3 0 0 0-3 3v2H9v3h2v6h3v-6h2l.5-3H14V8z"/>',
+     "tt":'<path d="M14 4v10.2a3 3 0 1 1-3-3M14 4c0 2.2 1.7 4 4 4"/>',
+     "up":'<path d="M12 19V5M5 12l7-7 7 7"/>',
+     "mail":'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+     "belt":'<rect x="3" y="9" width="18" height="6" rx="1"/><path d="M9 9v6M15 9v6"/>',
+     "brush":'<path d="M18 3l3 3-9 9-3-3zM9 12c-3 0-4 2-4 4s-1 3-2 4c3 0 6 0 7-3 .5-1.5 0-2.500-1-3.500"/>',
+     "layers":'<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>',
+     "stretch":'<path d="M4 8h16M4 16h16M7 5L4 8l3 3M17 13l3 3-3 3"/>',
+    }[n]
+    return f'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
+
+SOCIAL = ''.join(f'<a href="#" aria-label="{l}">{ico(k)}</a>' for k,l in [("ig","Instagram"),("tt","TikTok"),("yt","YouTube"),("fb","Facebook")])
+
 def header(active):
     def a(href, label, key):
         cur = ' aria-current="page"' if active == key else ''
         return f'<a href="{href}"{cur}>{label}</a>'
-    nav = ''.join([
-        a('collection.html', 'Collection', 'collection'),
-        a('index.html#essentials', "Artist&rsquo;s Essentials", 'ess'),
+    mega = f"""<div class="has-mega">
+      <a href="collection.html"{' aria-current="page"' if active=='collection' else ''} aria-haspopup="true">Collection</a>
+      <div class="mega" role="region" aria-label="Collection menu"><div class="wrap mega-in">
+        <div class="mg-list"><h4>Shop</h4>
+          <a href="collection.html">The full collection</a>
+          <a href="product.html">The Signature Fit</a>
+          <a href="collection.html#flare">The Studio Flare</a>
+          <a href="collection.html#essentials">Artist&rsquo;s Essentials</a>
+          <a href="product.html#reviews">Ratings &amp; reviews</a>
+        </div>
+        <a class="mg-card" href="product.html"><span class="mi"><img src="img/signature-front-2.jpg" alt="" loading="lazy"></span><b>The Signature Fit</b><small>Close-fitting utility leggings</small><span class="rt-tile" data-rt="signature"></span></a>
+        <a class="mg-card" href="collection.html#flare"><span class="mi"><img src="img/flare-runway.jpg" alt="" loading="lazy"></span><b>The Studio Flare</b><small>A flattering flared silhouette</small><span class="rt-tile" data-rt="flare"></span></a>
+        <div class="mg-ess"><h4>The Artist&rsquo;s Essentials</h4>
+          <a href="collection.html#essentials"><img src="img/brush-set.jpg" alt="" loading="lazy"><span>Professional brush set</span></a>
+          <a href="collection.html#essentials"><img src="img/carry-bag.jpg" alt="" loading="lazy"><span>Artist&rsquo;s carry bag</span></a>
+          <a href="collection.html#essentials"><img src="img/brush-roll.jpg" alt="" loading="lazy"><span>Roll-up brush organiser</span></a>
+        </div>
+      </div></div>
+    </div>"""
+    nav = mega + ''.join([
+        a('collection.html#essentials', "Artist&rsquo;s Essentials", 'ess'),
         a('index.html#story', 'Our Story', 'story'),
         a('index.html#innovation', 'Innovation', 'inno'),
         a('index.html#journal', 'Journal', 'journal'),
     ])
     mob = ''.join([
         '<a class="m" href="collection.html">Collection</a>',
-        '<a class="m" href="index.html#essentials">Artist&rsquo;s Essentials</a>',
+        '<a class="m" href="product.html">The Signature Fit</a>',
+        '<a class="m" href="collection.html#flare">The Studio Flare</a>',
+        '<a class="m" href="collection.html#essentials">Artist&rsquo;s Essentials</a>',
         '<a class="m" href="index.html#story">Our Story</a>',
-        '<a class="m" href="index.html#innovation">Innovation</a>',
         '<a class="m" href="index.html#journal">Journal</a>',
         f'<a class="btn btn-red" href="index.html#waitlist">Join the waitlist {ARROW}</a>',
+        f'<div class="dr-soc">{SOCIAL}</div>',
     ])
-    return f'''<div class="bar">Pre-launch &middot; Waitlist now open <a href="index.html#waitlist">Be the first to know</a></div>
+    return f"""<div class="bar"><div class="wrap bar-in">
+  <span class="bar-l"><i class="live"></i>Pre-launch &middot; Waitlist now open <a href="index.html#waitlist">Be the first to know</a></span>
+  <span class="bar-c">Created by an artist. Designed for artists.</span>
+  <span class="bar-r"><a href="index.html#journal">Journal</a><a href="#">FAQ</a><a href="#">Contact</a><span class="soc">{SOCIAL}</span></span>
+</div></div>
 <header class="hdr">
-  <div class="wrap">
-    <a class="logo" href="index.html" aria-label="SLAQS Originals home"><img src="img/logo.png" alt="SLAQS Originals" width="106" height="46"></a>
-    <nav class="nav" aria-label="Main">{nav}</nav>
-    <a class="btn btn-red hdr-cta" href="index.html#waitlist">Join the waitlist</a>
-    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+  <div class="hdr-main">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="SLAQS Originals home"><img src="img/logo.png" alt="SLAQS Originals" width="106" height="46"></a>
+      <nav class="nav" aria-label="Main">{nav}</nav>
+      <div class="hdr-act">
+        <button class="ib srch-btn" type="button" aria-label="Search" aria-expanded="false" aria-controls="srch">{ico('search')}</button>
+        <a class="ib" href="index.html#waitlist" aria-label="Wish list: join the waitlist">{ico('heart')}</a>
+        <a class="btn btn-red hdr-cta" href="index.html#waitlist">Join the waitlist</a>
+        <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+      </div>
+    </div>
   </div>
+  <div class="hdr-sub"><div class="wrap">
+    <span class="sub-l"><b>Shop</b><a href="product.html">Signature Fit</a><a href="collection.html#flare">Studio Flare</a><a href="collection.html#essentials">Brush set</a><a href="collection.html#essentials">Carry bag</a><a href="collection.html#essentials">Brush organiser</a></span>
+    <span class="sub-r"><a href="product.html#reviews">&#9733; Ratings &amp; reviews</a><a href="index.html#innovation">Function meets fashion</a></span>
+  </div></div>
+  <div class="srch" id="srch" hidden><div class="wrap">
+    <label class="srch-f">{ico('search')}<input type="search" placeholder="Search the collection" aria-label="Search the collection" autocomplete="off"></label>
+    <div class="srch-res" aria-live="polite"></div>
+  </div></div>
 </header>
 <div class="drawer" id="drawer" aria-hidden="true">{mob}</div>
-'''
+"""
 
-FOOTER = '''<footer class="ftr">
+FOOTER = f"""<footer class="ftr">
+  <div class="ftr-feat"><div class="wrap">
+    <div>{ico('stretch')}<b>Heavyweight stretch</b><span>Brushed interior for all-day comfort</span></div>
+    <div>{ico('layers')}<b>Neoprene-backed panels</b><span>Knee and pocket panels that hold their shape</span></div>
+    <div>{ico('brush')}<b>Dedicated brush storage</b><span>Built in, so the tools stay close</span></div>
+    <div>{ico('belt')}<b>Removable utility belt</b><span>Modular, and yours to configure</span></div>
+  </div></div>
   <div class="wrap">
+    <div class="ftr-join">
+      <div><span class="eyebrow on-dark">Join the waitlist</span><h3>Something original is coming.</h3><p>First looks, launch news and details as they are approved.</p></div>
+      <form class="form" data-waitlist novalidate>
+        <div class="field"><input type="email" id="ft-email" name="email" placeholder="Email address" autocomplete="email" aria-label="Email address" required><button class="btn btn-red" type="submit">Keep me in the loop {ARROW}</button></div>
+        <label class="consent"><input type="checkbox" name="consent" required><span>I agree to receive launch news from SLAQS Originals and can unsubscribe at any time. <a href="#">Privacy policy</a></span></label>
+        <div class="msg" role="alert" aria-live="polite"></div>
+        <div class="ok" role="status"><b>You&rsquo;re on the list.</b><span>We&rsquo;ll be in touch with first looks and launch news.</span></div>
+      </form>
+    </div>
     <div class="ftr-top">
-      <div>
+      <div class="ft-brand">
         <img src="img/logo.png" alt="SLAQS Originals" width="125" height="54">
-        <p style="max-width:34ch;margin:0">Created by an artist. Designed for artists. Professional clothing and accessories inspired by life behind the scenes.</p>
+        <p>Created by an artist. Designed for artists. Professional clothing and accessories inspired by life behind the scenes.</p>
+        <div class="soc">{SOCIAL}</div>
+        <a class="ft-mail" href="#">{ico('mail')}Contact the team</a>
       </div>
-      <div>
-        <h4>Shop</h4>
-        <ul>
-          <li><a href="collection.html">The Collection</a></li>
-          <li><a href="product.html">The Signature Fit</a></li>
-          <li><a href="collection.html#flare">The Studio Flare</a></li>
-          <li><a href="index.html#essentials">Artist&rsquo;s Essentials</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Discover</h4>
-        <ul>
-          <li><a href="index.html#story">Our Story</a></li>
-          <li><a href="index.html#innovation">Innovation</a></li>
-          <li><a href="index.html#journal">Journal</a></li>
-          <li><a href="index.html#waitlist">Join the waitlist</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Help</h4>
-        <ul>
-          <li><a href="#">FAQ</a></li>
-          <li><a href="#">Contact</a></li>
-          <li><a href="#">Delivery &amp; returns</a></li>
-          <li><a href="#">Privacy</a></li>
-        </ul>
-      </div>
+      <div><h4>Shop</h4><ul>
+        <li><a href="collection.html">The Collection</a></li>
+        <li><a href="product.html">The Signature Fit</a></li>
+        <li><a href="collection.html#flare">The Studio Flare</a></li>
+        <li><a href="collection.html#essentials">Brush set</a></li>
+        <li><a href="collection.html#essentials">Carry bag</a></li>
+        <li><a href="collection.html#essentials">Roll-up organiser</a></li></ul></div>
+      <div><h4>Discover</h4><ul>
+        <li><a href="index.html#story">Our Story</a></li>
+        <li><a href="index.html#innovation">Innovation</a></li>
+        <li><a href="index.html#essentials">Artist&rsquo;s Essentials</a></li>
+        <li><a href="index.html#journal">Journal</a></li>
+        <li><a href="product.html#reviews">Ratings &amp; reviews</a></li></ul></div>
+      <div><h4>Help</h4><ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Size guide</a></li>
+        <li><a href="#">Delivery &amp; returns</a></li>
+        <li><a href="#">Care</a></li></ul></div>
+      <a class="ft-prod" href="product.html"><span class="mi"><img src="img/signature-front-2.jpg" alt="" loading="lazy"></span><small>Featured</small><b>The Signature Fit</b><span class="rt-tile" data-rt="signature"></span></a>
     </div>
     <div class="ftr-bot">
       <span>&copy; 2026 SLAQS Originals. All rights reserved.</span>
+      <span class="ft-legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a><a href="#">Accessibility</a></span>
       <span>Concept imagery shown for illustration only</span>
+      <button class="totop" type="button" aria-label="Back to top">{ico('up')}</button>
     </div>
   </div>
 </footer>
 <script src="js/main.js"></script>
 </body>
 </html>
-'''
+"""
 
 def waitlist_form(idp, dark_note=True, compact=False):
     return f'''<form class="form" data-waitlist novalidate>
@@ -116,14 +186,33 @@ def waitlist_form(idp, dark_note=True, compact=False):
 </form>'''
 
 
-def tile(cls, href, imgs, alt, title, sub="", tag="", price=False, pos=""):
+def tile(cls, href, imgs, alt, title, sub="", tag="", price=False, pos="", rid=""):
     if isinstance(imgs, str): imgs=[imgs]
     style = f' style="object-position:{pos}"' if pos else ""
     im = "".join(f'<img src="{i}" alt="{alt if k==0 else ""}"{style} loading="lazy">' for k,i in enumerate(imgs))
-    tg = f'<span class="tg">{tag}</span>' if tag else ""
+    tg = ""
     pr = '<span class="pr">Price to be confirmed</span>' if price else ""
     sb = f'<p>{sub}</p>' if sub else ""
-    return f'''<a class="tile {cls}" href="{href}"><span class="imgs">{im}</span>{tg}<span class="cap"><h3>{title}</h3>{sb}{pr}</span></a>'''
+    rt = f'<span class="rt-tile" data-rt="{rid}"></span>' if rid else ""
+    return f'''<a class="tile {cls}" href="{href}"><span class="imgs">{im}</span>{tg}<span class="cap"><h3>{title}</h3>{sb}{rt}{pr}</span></a>'''
+
+
+def pcard(href, title, sub, imgs, alts, ratio="4/5", price=True, pos="50% 20%", rid=""):
+    n=len(imgs)
+    slides="".join(f'<img class="sl{" on" if i==0 else ""}" src="{s}" alt="{alts[i]}" style="object-position:{pos}" {"" if i==0 else "loading=\"lazy\""}>' for i,s in enumerate(imgs))
+    thumbs="".join(f'<button type="button" class="th{" on" if i==0 else ""}" aria-label="Show image {i+1} of {n}: {alts[i]}"><img src="{s}" alt="" loading="lazy"></button>' for i,s in enumerate(imgs))
+    pr='<span class="pp">Price to be confirmed</span>' if price else ""
+    return f'''<article class="pcard" data-pcard>
+  <div class="pc-main" style="aspect-ratio:{ratio}">
+    <a class="pc-link" href="{href}" aria-label="{title}"></a>
+    {slides}
+    <button type="button" class="ar-btn prev" aria-label="Previous image">&lsaquo;</button>
+    <button type="button" class="ar-btn next" aria-label="Next image">&rsaquo;</button>
+    <span class="pc-count"><b>1</b> / {n}</span>
+  </div>
+  <div class="pc-thumbs">{thumbs}</div>
+  <div class="pc-info"><div><h3><a href="{href}">{title}</a></h3><p>{sub}</p><div class="pc-rt" data-rt="{rid}" data-rt-int></div></div>{pr}</div>
+</article>'''
 
 # ------------------------------------------------------------------ HOME
 def home():
@@ -164,11 +253,9 @@ def home():
         <a class="btn btn-ink" href="collection.html">View the collection {ARROW}</a>
       </div>
     </div>
-    <div class="bento rv">
-      {tile("s5 r2","product.html","img/signature-front.jpg","The Signature Fit, close-fitting black utility leggings","The Signature Fit","Close-fitting utility leggings.","Pre-launch",True,"50% 15%")}
-      {tile("s4 r2","collection.html#flare","img/flare-runway.jpg","The Studio Flare, black flared utility trousers","The Studio Flare","A flattering flared silhouette.","Pre-launch",True,"50% 20%")}
-      {tile("s3 sm","product.html","img/details.jpg","Close-up of the neoprene-backed pocket panel and woven SLAQS label","Built for the work","Neoprene-backed panels","","")}
-      {tile("s3 sm","#essentials","img/brush-set.jpg","Professional brush set","Artist&rsquo;s Essentials","Brush set","Coming soon","")}
+    <div class="pgrid2 rv">
+      {pcard("product.html","The Signature Fit","Close-fitting utility leggings.",["img/signature-front-2.jpg","img/signature-back.jpg","img/signature-front.jpg","img/details.jpg"],["The Signature Fit, front view","The Signature Fit, back view","The Signature Fit, studio view","Details: belt loops, woven label and neoprene panel"],rid="signature")}
+      {pcard("collection.html","The Studio Flare","A flattering flared silhouette.",["img/flare-runway.jpg","img/studio-flare.jpg","img/studio-walk.jpg"],["The Studio Flare, front view","The Studio Flare worn on set","The Studio Flare in motion on set"],rid="flare")}
     </div>
   </div>
 </section>
@@ -219,15 +306,15 @@ def home():
         <h2 class="h-lg">Beyond the <em>uniform.</em></h2>
         <span class="rule"></span>
         <p class="lead" style="margin:26px 0 30px;color:#d8c9cc">A future collection of professional beauty accessories, designed around the tools of the trade.</p>
-        <a class="btn btn-red" href="#waitlist">Register your interest {ARROW}</a>
+        <a class="btn btn-red" href="collection.html#essentials">Shop the essentials {ARROW}</a>
       </div>
       <div class="rv d1"><img src="img/essentials.jpg" alt="SLAQS professional brush set, towel, brush cleanser and makeup wipes" width="1077" height="952" loading="lazy"></div>
     </div>
 
-    <div class="bento rv">
-      {tile("s5 r2","#waitlist","img/brush-set.jpg","Professional brush set in a zipped case","Professional brush set","","Coming soon","","30% 50%")}
-      {tile("s4 r2","#waitlist","img/carry-bag.jpg","Artist's carry bag with brush storage","Artist&rsquo;s carry bag","","Coming soon","","50% 50%")}
-      {tile("s3 r2","#waitlist","img/brush-roll.jpg","Roll-up brush organiser","Roll-up brush organiser","","Coming soon","","42% 50%")}
+    <div class="pgrid3 rv" id="essentials-products">
+      {pcard("collection.html#essentials","Professional brush set","Rose gold brushes in a zipped velvet case.",["img/brush-set.jpg","img/essentials.jpg"],["Professional brush set in a zipped case","Brush set with towel, cleanser and wipes"],"1/1",True,"40% 50%",rid="brush")}
+      {pcard("collection.html#essentials","Artist&rsquo;s carry bag","Brush storage and room for the kit.",["img/carry-bag.jpg","img/finishing.jpg"],["Artist's carry bag, open with brush storage","Makeup bag with towel, cleanser and wipes"],"1/1",True,"50% 50%",rid="bag")}
+      {pcard("collection.html#essentials","Roll-up brush organiser","A roll-up case for the tools of the trade.",["img/brush-roll.jpg","img/essentials.jpg"],["Roll-up brush organiser","Brush set with towel, cleanser and wipes"],"1/1",True,"45% 50%",rid="roll")}
     </div>
 
     <div class="finish rv">
@@ -300,11 +387,11 @@ def collection():
 <section class="light" style="padding:0 0 clamp(70px,9vw,130px)">
   <div class="wrap">
     <div class="toolbar">
-      <span class="pill">Pre-launch &middot; 2 styles</span>
+      <span class="pill">2 styles &middot; 3 essentials</span>
     </div>
     <div class="bento rv" id="flare">
-      <a class="tile s7 r2 split" href="product.html"><span class="imgs"><img src="img/signature-front-2.jpg" alt="The Signature Fit, front view" width="465" height="877"><img src="img/signature-back.jpg" alt="The Signature Fit, back view" width="465" height="877" loading="lazy"></span><span class="tg">Pre-launch</span><span class="cap"><h3>The Signature Fit</h3><p>Close-fitting utility leggings.</p><span class="pr">Price to be confirmed</span></span></a>
-      {tile("s5 r2","product.html#flare","img/flare-runway.jpg","The Studio Flare, front view","The Studio Flare","A flattering flared silhouette.","Pre-launch",True,"50% 20%")}
+      <a class="tile s7 r2 split" href="product.html"><span class="imgs"><img src="img/signature-front-2.jpg" alt="The Signature Fit, front view" width="465" height="877"><img src="img/signature-back.jpg" alt="The Signature Fit, back view" width="465" height="877" loading="lazy"></span><span class="cap"><h3>The Signature Fit</h3><p>Close-fitting utility leggings.</p><span class="rt-tile" data-rt="signature"></span><span class="pr">Price to be confirmed</span></span></a>
+      {tile("s5 r2","product.html#flare","img/flare-runway.jpg","The Studio Flare, front view","The Studio Flare","A flattering flared silhouette.","",True,"50% 20%","flare")}
       {tile("s4","product.html","img/details.jpg","Utility belt loops, size label and pocket panel","The details","Belt loops, woven label, neoprene panels","","")}
       {tile("s4","index.html#journal","img/studio-flare.jpg","The Studio Flare worn on set","On set","Both fits in motion","","","60% 50%")}
       {tile("s4","index.html#essentials","img/essentials.jpg","SLAQS brush set, towel, cleanser and wipes","Artist&rsquo;s Essentials","Future range","Coming soon","")}
@@ -327,17 +414,16 @@ def collection():
   </div>
 </section>
 
-<section class="sec wine">
+<section class="sec wine" id="essentials">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><span class="eyebrow on-dark">Coming next</span><h2 class="h-lg">The Artist&rsquo;s <em>Essentials.</em></h2></div>
-      <p class="lead" style="margin:0;color:#d8c9cc">A future collection of professional beauty accessories. Register your interest and we&rsquo;ll let you know first.</p>
+      <div><span class="eyebrow on-dark">The Artist&rsquo;s Essentials</span><h2 class="h-lg">The Artist&rsquo;s <em>Essentials.</em></h2></div>
+      <p class="lead" style="margin:0;color:#d8c9cc">Professional beauty accessories, designed around the tools of the trade.</p>
     </div>
-    <div class="bento rv">
-      {tile("s3 r2","index.html#waitlist","img/brush-set.jpg","Professional brush set","Professional brush set","","Coming soon","","30% 50%")}
-      {tile("s5","index.html#waitlist","img/carry-bag.jpg","Artist's carry bag","Artist&rsquo;s carry bag","","Coming soon","")}
-      {tile("s4","index.html#waitlist","img/brush-roll.jpg","Roll-up brush organiser","Roll-up brush organiser","","Coming soon","")}
-      {tile("s9","index.html#waitlist","img/finishing.jpg","Makeup bag, towel, brush cleanser and wipes","The finishing touches","Makeup bags, artist towels, wipes and brush cleansing essentials","Wish list","","50% 40%")}
+    <div class="pgrid3 rv">
+      {pcard("index.html#essentials","Professional brush set","Rose gold brushes in a zipped velvet case.",["img/brush-set.jpg","img/essentials.jpg"],["Professional brush set in a zipped case","Brush set with towel, cleanser and wipes"],"1/1",True,"40% 50%",rid="brush")}
+      {pcard("index.html#essentials","Artist&rsquo;s carry bag","Brush storage and room for the kit.",["img/carry-bag.jpg","img/finishing.jpg"],["Artist's carry bag, open","Makeup bag with towel, cleanser and wipes"],"1/1",True,"50% 50%",rid="bag")}
+      {pcard("index.html#essentials","Roll-up brush organiser","A roll-up case for the tools of the trade.",["img/brush-roll.jpg","img/essentials.jpg"],["Roll-up brush organiser","Brush set with towel, cleanser and wipes"],"1/1",True,"45% 50%",rid="roll")}
     </div>
   </div>
 </section>
@@ -379,6 +465,7 @@ def product():
       <div class="info">
         <span class="pill">Pre-launch &middot; Waitlist open</span>
         <h1>The Signature Fit</h1>
+        <div class="pdp-rt"><span data-rt="signature"></span><a href="#reviews">Read reviews</a><span class="sep">|</span><a href="#write">Write a review</a></div>
         <div class="meta-line"><span class="swatch"><i></i>Black</span><span class="dot"></span><span>Price to be confirmed</span></div>
         <p class="desc">Designed for movement, with considered storage and a removable utility belt. Close-fitting utility leggings made for life behind the scenes.</p>
         <ul class="hl">
@@ -441,6 +528,50 @@ def product():
   <img src="img/details.jpg" alt="Close-up details of the Signature Fit" width="1077" height="952" loading="lazy">
 </section>
 
+
+<section class="sec light revsec" id="reviews" data-reviews="signature">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow">Ratings &amp; reviews</span><h2 class="h-lg">What artists <em>say.</em></h2></div>
+    </div>
+    <div class="rev-grid">
+      <div class="rev-left">
+        <div class="rev-sum">
+          <div class="rev-big"><b data-avg>0.0</b><div><span data-big-stars></span><small data-count>No ratings yet</small></div></div>
+          <ul class="rev-bars" aria-label="Filter reviews by rating">
+            <li><button type="button" data-star="5"><span>5 <i class="s">&#9733;</i></span><span class="rb"><i></i></span><em>0</em></button></li>
+            <li><button type="button" data-star="4"><span>4 <i class="s">&#9733;</i></span><span class="rb"><i></i></span><em>0</em></button></li>
+            <li><button type="button" data-star="3"><span>3 <i class="s">&#9733;</i></span><span class="rb"><i></i></span><em>0</em></button></li>
+            <li><button type="button" data-star="2"><span>2 <i class="s">&#9733;</i></span><span class="rb"><i></i></span><em>0</em></button></li>
+            <li><button type="button" data-star="1"><span>1 <i class="s">&#9733;</i></span><span class="rb"><i></i></span><em>0</em></button></li>
+          </ul>
+          <p class="rev-note">Ratings open to everyone at launch. In this preview they are saved in your browser only.</p>
+        </div>
+        <form class="rev-form" id="write" novalidate>
+          <h3>Write a review</h3>
+          <fieldset class="sp"><legend>Your rating</legend>
+            <input type="radio" name="r" id="rr5" value="5"><label for="rr5" title="5 out of 5"><span class="vh">5 out of 5</span>&#9733;</label>
+            <input type="radio" name="r" id="rr4" value="4"><label for="rr4" title="4 out of 5"><span class="vh">4 out of 5</span>&#9733;</label>
+            <input type="radio" name="r" id="rr3" value="3"><label for="rr3" title="3 out of 5"><span class="vh">3 out of 5</span>&#9733;</label>
+            <input type="radio" name="r" id="rr2" value="2"><label for="rr2" title="2 out of 5"><span class="vh">2 out of 5</span>&#9733;</label>
+            <input type="radio" name="r" id="rr1" value="1"><label for="rr1" title="1 out of 5"><span class="vh">1 out of 5</span>&#9733;</label>
+          </fieldset>
+          <div class="row2"><div class="field"><input type="text" name="n" placeholder="Your name" aria-label="Your name" maxlength="40"></div><div class="field"><input type="text" name="t" placeholder="Review title" aria-label="Review title" maxlength="80"></div></div>
+          <div class="field"><textarea name="b" rows="4" placeholder="How do they fit, move and store your kit?" aria-label="Your review" maxlength="800"></textarea></div>
+          <button class="btn btn-ink" type="submit">Submit review</button>
+          <div class="msg" role="alert" aria-live="polite"></div>
+          <div class="rev-ok" role="status" hidden>Thank you. Your review has been added below.</div>
+        </form>
+      </div>
+      <div class="rev-right">
+        <div class="rev-tools"><span data-shown></span><label>Sort <select data-sort aria-label="Sort reviews"><option value="new">Newest</option><option value="hi">Highest rated</option><option value="lo">Lowest rated</option></select></label></div>
+        <p class="rev-empty" data-empty>No reviews yet. Be the first to share how the Signature Fit works for you.</p>
+        <div class="rev-list" data-list></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec light">
   <div class="wrap">
     <div class="sec-head rv">
@@ -448,7 +579,7 @@ def product():
       <a class="tlink" href="collection.html">View all {ARROW}</a>
     </div>
     <div class="bento rv">
-      {tile("s5 r2","collection.html#flare","img/flare-runway.jpg","The Studio Flare","The Studio Flare","A flattering flared silhouette.","Pre-launch",True,"50% 20%")}
+      {tile("s5 r2","collection.html#flare","img/flare-runway.jpg","The Studio Flare","The Studio Flare","A flattering flared silhouette.","",True,"50% 20%","flare")}
       {tile("s7","index.html#essentials","img/essentials.jpg","The Artist's Essentials accessories","The Artist&rsquo;s Essentials","Professional beauty accessories","Coming soon","")}
       {tile("s4","collection.html","img/studio-walk.jpg","Artists in SLAQS on set","The full collection","Both fits","","","55% 50%")}
       {tile("s3","index.html#journal","img/studio-pose.jpg","Posing on set","Journal","Behind the scenes","","")}
@@ -486,6 +617,103 @@ JS = r'''(function(){
       if(!cs.checked){m.textContent='Please tick the consent box to join the waitlist.';cs.focus();return}
       m.textContent='';f.classList.add('done');
     });
+  });
+  // ratings
+  var RK='slaqs-ratings',mem={};
+  function rl(){try{return JSON.parse(localStorage.getItem(RK))||{}}catch(e){return mem}}
+  function rsv(o){mem=o;try{localStorage.setItem(RK,JSON.stringify(o))}catch(e){}}
+  function rstat(id){var a=rl()[id]||[],s=0,c=[0,0,0,0,0,0];a.forEach(function(x){s+=x.r;c[x.r]++});return{n:a.length,avg:a.length?s/a.length:0,c:c,a:a}}
+  function rate(id,v,ex){var o=rl(),a=(o[id]||[]).filter(function(x){return !x.own});var e={r:v,own:true,d:Date.now()};if(ex){e.n=ex.n;e.t=ex.t;e.b=ex.b}a.push(e);o[id]=a;rsv(o);renderRatings()}
+  function unrate(id){var o=rl();o[id]=(o[id]||[]).filter(function(x){return !x.own});rsv(o);renderRatings()}
+  function starsEl(avg){var w=d.createElement('span');w.className='stars';w.setAttribute('aria-hidden','true');var a=d.createElement('span');a.textContent='★★★★★';var i=d.createElement('i');i.textContent='★★★★★';i.style.width=(avg/5*100)+'%';w.appendChild(a);w.appendChild(i);return w}
+  function rlabel(s){return s.n?s.avg.toFixed(1)+' · '+s.n+(s.n===1?' rating':' ratings'):'No ratings yet'}
+  function renderRatings(){
+    [].forEach.call(d.querySelectorAll('[data-rt]'),function(el){
+      var id=el.getAttribute('data-rt'),s=rstat(id),it=el.hasAttribute('data-rt-int'),own=0;
+      s.a.forEach(function(x){if(x.own)own=x.r});
+      el.textContent='';
+      var row=d.createElement('span');row.className='rt-row';
+      if(it){
+        var grp=d.createElement('span');grp.className='rt-pick';grp.setAttribute('role','group');grp.setAttribute('aria-label','Rate this product');
+        for(var i=1;i<=5;i++){(function(i){var b=d.createElement('button');b.type='button';b.className='sb'+(i<=Math.round(own||s.avg)?' on':'');b.setAttribute('aria-label','Rate '+i+' out of 5');b.textContent='★';
+          b.addEventListener('mouseenter',function(){grp.classList.add('hov');[].forEach.call(grp.children,function(c,k){c.classList.toggle('hv',k<i)})});
+          b.addEventListener('focus',function(){grp.classList.add('hov');[].forEach.call(grp.children,function(c,k){c.classList.toggle('hv',k<i)})});
+          b.addEventListener('click',function(){rate(id,i)});grp.appendChild(b)})(i)}
+        var clr=function(){grp.classList.remove('hov');[].forEach.call(grp.children,function(c){c.classList.remove('hv')})};
+        grp.addEventListener('mouseleave',clr);grp.addEventListener('focusout',clr);
+        row.appendChild(grp)
+      }else{row.appendChild(starsEl(s.avg))}
+      var t=d.createElement('span');t.className='rt-txt';
+      t.textContent=it?(own?('You rated '+own+' of 5 · '+rlabel(s)):(s.n?rlabel(s):'Be the first to rate')):rlabel(s);
+      row.appendChild(t);el.appendChild(row)
+    });
+    renderReviews()
+  }
+  var rvs=d.getElementById('reviews'),filt=0,sort='new';
+  function fdate(t){try{return new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}catch(e){return''}}
+  function renderReviews(){
+    if(!rvs)return;
+    var id=rvs.getAttribute('data-reviews'),s=rstat(id);
+    rvs.querySelector('[data-avg]').textContent=s.n?s.avg.toFixed(1):'0.0';
+    var bs=rvs.querySelector('[data-big-stars]');bs.textContent='';bs.appendChild(starsEl(s.avg));
+    rvs.querySelector('[data-count]').textContent=s.n?(s.n+(s.n===1?' rating':' ratings')):'No ratings yet';
+    [].forEach.call(rvs.querySelectorAll('[data-star]'),function(r){var k=+r.getAttribute('data-star');r.querySelector('.rb i').style.width=(s.n?s.c[k]/s.n*100:0)+'%';r.querySelector('em').textContent=s.c[k];r.classList.toggle('act',filt===k);r.setAttribute('aria-pressed',filt===k)});
+    var items=s.a.filter(function(x){return(x.t||x.b)&&(!filt||x.r===filt)});
+    items.sort(function(a,b){return sort==='hi'?b.r-a.r:sort==='lo'?a.r-b.r:b.d-a.d});
+    var list=rvs.querySelector('[data-list]');list.textContent='';
+    var em=rvs.querySelector('[data-empty]');em.hidden=items.length>0;
+    em.textContent=filt?'No reviews with '+filt+' star'+(filt>1?'s':'')+' yet.':'No reviews yet. Be the first to share how the Signature Fit works for you.';
+    rvs.querySelector('[data-shown]').textContent=items.length?('Showing '+items.length+(items.length===1?' review':' reviews')):'';
+    items.forEach(function(x){
+      var a=d.createElement('article');a.className='rev-item';
+      var top=d.createElement('div');top.className='ri-top';top.appendChild(starsEl(x.r));
+      var dt=d.createElement('time');dt.textContent=fdate(x.d);top.appendChild(dt);a.appendChild(top);
+      if(x.t){var h=d.createElement('h4');h.textContent=x.t;a.appendChild(h)}
+      if(x.b){var p=d.createElement('p');p.textContent=x.b;a.appendChild(p)}
+      var f=d.createElement('div');f.className='ri-foot';var n=d.createElement('span');n.textContent=(x.n||'Artist')+(x.own?' (you)':'');f.appendChild(n);
+      if(x.own){var rm=d.createElement('button');rm.type='button';rm.textContent='Remove my review';rm.addEventListener('click',function(){unrate(id)});f.appendChild(rm)}
+      a.appendChild(f);list.appendChild(a)
+    })
+  }
+  if(rvs){
+    [].forEach.call(rvs.querySelectorAll('[data-star]'),function(r){r.addEventListener('click',function(){var k=+r.getAttribute('data-star');filt=filt===k?0:k;renderReviews()})});
+    rvs.querySelector('[data-sort]').addEventListener('change',function(e){sort=e.target.value;renderReviews()});
+    var rf=rvs.querySelector('.rev-form');
+    rf.addEventListener('submit',function(e){
+      e.preventDefault();
+      var v=rf.querySelector('input[name=r]:checked'),n=rf.n.value.trim(),t=rf.t.value.trim(),b=rf.b.value.trim(),m=rf.querySelector('.msg'),ok=rf.querySelector('.rev-ok');
+      ok.hidden=true;m.textContent='';
+      if(!v){m.textContent='Please choose a star rating.';return}
+      if(!b&&!t){m.textContent='Add a title or a few words about your experience.';return}
+      rate(rvs.getAttribute('data-reviews'),+v.value,{n:n,t:t,b:b});
+      rf.reset();ok.hidden=false
+    })
+  }
+  renderRatings();
+  // search
+  var sb=d.querySelector('.srch-btn'),sp=d.getElementById('srch');
+  if(sb&&sp){
+    var si=sp.querySelector('input'),sr=sp.querySelector('.srch-res');
+    var IDX=[['The Signature Fit','product.html','Close-fitting utility leggings'],['The Studio Flare','collection.html#flare','A flattering flared silhouette'],['Professional brush set','collection.html#essentials','Artist’s Essentials'],['Artist’s carry bag','collection.html#essentials','Artist’s Essentials'],['Roll-up brush organiser','collection.html#essentials','Artist’s Essentials'],['Ratings and reviews','product.html#reviews','What artists say'],['Our story','index.html#story','The woman behind the brand'],['Function meets fashion','index.html#innovation','Design details'],['Journal','index.html#journal','Behind the scenes'],['Join the waitlist','index.html#waitlist','Launch news']];
+    function showRes(q){q=q.trim().toLowerCase();sr.textContent='';var h=d.createElement('span');h.className='srch-h';h.textContent=q?'Results':'Popular';sr.appendChild(h);
+      var m=IDX.filter(function(x){return!q||(x[0]+' '+x[2]).toLowerCase().indexOf(q)>-1});
+      if(!m.length){var p=d.createElement('p');p.textContent='Nothing found. Try “fit”, “brush” or “story”.';sr.appendChild(p);return}
+      m.slice(0,6).forEach(function(x){var a=d.createElement('a');a.href=x[1];var b=d.createElement('b');b.textContent=x[0];var s=d.createElement('small');s.textContent=x[2];a.appendChild(b);a.appendChild(s);sr.appendChild(a)})}
+    function setS(o){sp.hidden=!o;sb.setAttribute('aria-expanded',o);if(o){showRes(si.value);si.focus()}}
+    sb.addEventListener('click',function(){setS(sp.hidden)});
+    si.addEventListener('input',function(){showRes(si.value)});
+    d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sp.hidden){setS(false);sb.focus()}});
+    d.addEventListener('click',function(e){if(!sp.hidden&&!e.target.closest('.srch')&&!e.target.closest('.srch-btn'))setS(false)});
+  }
+  // back to top
+  var tt=d.querySelector('.totop');if(tt)tt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+  // multi-image product cards
+  [].forEach.call(d.querySelectorAll('[data-pcard]'),function(c){
+    var sl=[].slice.call(c.querySelectorAll('.sl')),th=[].slice.call(c.querySelectorAll('.th')),ct=c.querySelector('.pc-count b'),i=0;
+    function go(n){i=(n+sl.length)%sl.length;sl.forEach(function(s,k){s.classList.toggle('on',k===i)});th.forEach(function(t,k){t.classList.toggle('on',k===i)});if(ct)ct.textContent=i+1}
+    th.forEach(function(t,k){t.addEventListener('click',function(){go(k)});t.addEventListener('mouseenter',function(){go(k)})});
+    c.querySelector('.prev').addEventListener('click',function(){go(i-1)});
+    c.querySelector('.next').addEventListener('click',function(){go(i+1)});
   });
   // collection filter
   var chips=d.querySelectorAll('.chip');
