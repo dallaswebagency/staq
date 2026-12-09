@@ -19,8 +19,8 @@ def head(title, desc, page):
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="img/hero-trio.jpg">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bodoni-moda-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="{page}">
@@ -115,6 +115,16 @@ def waitlist_form(idp, dark_note=True, compact=False):
   <div class="ok" role="status"><b>You&rsquo;re on the list.</b><span>We&rsquo;ll be in touch with first looks and launch news.</span></div>
 </form>'''
 
+
+def tile(cls, href, imgs, alt, title, sub="", tag="", price=False, pos=""):
+    if isinstance(imgs, str): imgs=[imgs]
+    style = f' style="object-position:{pos}"' if pos else ""
+    im = "".join(f'<img src="{i}" alt="{alt if k==0 else ""}"{style} loading="lazy">' for k,i in enumerate(imgs))
+    tg = f'<span class="tg">{tag}</span>' if tag else ""
+    pr = '<span class="pr">Price to be confirmed</span>' if price else ""
+    sb = f'<p>{sub}</p>' if sub else ""
+    return f'''<a class="tile {cls}" href="{href}"><span class="imgs">{im}</span>{tg}<span class="cap"><h3>{title}</h3>{sb}{pr}</span></a>'''
+
 # ------------------------------------------------------------------ HOME
 def home():
     t = "SLAQS Originals | The art of being ready"
@@ -143,28 +153,22 @@ def home():
 
 <section class="sec light" id="collection">
   <div class="wrap">
-    <div class="fits">
-      <div class="fits-intro rv">
+    <div class="sec-head rv">
+      <div>
         <span class="eyebrow">The collection</span>
         <h2 class="h-lg">Two silhouettes. <em>One purpose.</em></h2>
         <span class="rule"></span>
-        <p class="lead" style="margin:26px 0 30px">Two fits, one idea: clothing that keeps up with the work. Pick the silhouette that moves the way you do.</p>
-        <a class="tlink" href="collection.html">Explore the fits {ARROW}</a>
       </div>
-      <a class="fit rv d1" href="product.html">
-        <div class="ph"><img src="img/signature-front.jpg" alt="The Signature Fit, close-fitting black utility leggings" width="487" height="847" loading="lazy"><span class="tag">Waitlist</span></div>
-        <h3>The Signature Fit</h3>
-        <p>Close-fitting utility leggings.</p>
-        <div class="pr">Black &middot; Price to be confirmed</div>
-        <span class="tlink">Join the waitlist {ARROW}</span>
-      </a>
-      <a class="fit rv d2" href="collection.html#flare">
-        <div class="ph"><img src="img/flare-runway.jpg" alt="The Studio Flare, black flared utility trousers" width="487" height="847" loading="lazy"><span class="tag">Waitlist</span></div>
-        <h3>The Studio Flare</h3>
-        <p>A flattering flared silhouette.</p>
-        <div class="pr">Black &middot; Price to be confirmed</div>
-        <span class="tlink">Join the waitlist {ARROW}</span>
-      </a>
+      <div style="max-width:42ch">
+        <p class="lead" style="margin:0 0 22px">Two fits, one idea: clothing that keeps up with the work. Pick the silhouette that moves the way you do.</p>
+        <a class="btn btn-ink" href="collection.html">View the collection {ARROW}</a>
+      </div>
+    </div>
+    <div class="bento rv">
+      {tile("s5 r2","product.html","img/signature-front.jpg","The Signature Fit, close-fitting black utility leggings","The Signature Fit","Close-fitting utility leggings.","Pre-launch",True,"50% 15%")}
+      {tile("s4 r2","collection.html#flare","img/flare-runway.jpg","The Studio Flare, black flared utility trousers","The Studio Flare","A flattering flared silhouette.","Pre-launch",True,"50% 20%")}
+      {tile("s3 sm","product.html","img/details.jpg","Close-up of the neoprene-backed pocket panel and woven SLAQS label","Built for the work","Neoprene-backed panels","","")}
+      {tile("s3 sm","#essentials","img/brush-set.jpg","Professional brush set","Artist&rsquo;s Essentials","Brush set","Coming soon","")}
     </div>
   </div>
 </section>
@@ -192,10 +196,7 @@ def home():
 <section class="sec sand light" id="story">
   <div class="wrap">
     <div class="story">
-      <div class="portrait rv" role="img" aria-label="Founder portrait placeholder for Kate Griffiths">
-        <small>Founder portrait<br>Approved image to be supplied</small>
-        <div class="nm">Kate<br>Griffiths</div>
-      </div>
+      <figure class="portrait rv"><img src="img/kate.jpg" alt="Kate Griffiths, founder of SLAQS Originals" width="980" height="1230" loading="lazy"><figcaption><span>Founder</span><b>Kate Griffiths</b></figcaption></figure>
       <div class="rv d1">
         <span class="eyebrow">The woman behind the brand</span>
         <h2 class="h-lg">A lifetime of creativity. <em>A new chapter.</em></h2>
@@ -223,10 +224,10 @@ def home():
       <div class="rv d1"><img src="img/essentials.jpg" alt="SLAQS professional brush set, towel, brush cleanser and makeup wipes" width="1077" height="952" loading="lazy"></div>
     </div>
 
-    <div class="cards3">
-      <a class="acard rv" href="#waitlist"><div class="ph"><img src="img/brush-set.jpg" alt="Professional brush set in a zipped case" width="592" height="562" loading="lazy"></div><h3>Professional brush set</h3><span class="st">Coming soon</span><br><span class="tlink on-dark">Register interest {ARROW}</span></a>
-      <a class="acard rv d1" href="#waitlist"><div class="ph"><img src="img/carry-bag.jpg" alt="Artist's carry bag with brush storage" width="592" height="562" loading="lazy"></div><h3>Artist&rsquo;s carry bag</h3><span class="st">Coming soon</span><br><span class="tlink on-dark">Register interest {ARROW}</span></a>
-      <a class="acard rv d2" href="#waitlist"><div class="ph"><img src="img/brush-roll.jpg" alt="Roll-up brush organiser" width="592" height="562" loading="lazy"></div><h3>Roll-up brush organiser</h3><span class="st">Coming soon</span><br><span class="tlink on-dark">Register interest {ARROW}</span></a>
+    <div class="bento rv">
+      {tile("s5 r2","#waitlist","img/brush-set.jpg","Professional brush set in a zipped case","Professional brush set","","Coming soon","","30% 50%")}
+      {tile("s4 r2","#waitlist","img/carry-bag.jpg","Artist's carry bag with brush storage","Artist&rsquo;s carry bag","","Coming soon","","50% 50%")}
+      {tile("s3 r2","#waitlist","img/brush-roll.jpg","Roll-up brush organiser","Roll-up brush organiser","","Coming soon","","42% 50%")}
     </div>
 
     <div class="finish rv">
@@ -299,38 +300,14 @@ def collection():
 <section class="light" style="padding:0 0 clamp(70px,9vw,130px)">
   <div class="wrap">
     <div class="toolbar">
-      <span class="pill">Pre-launch &middot; Waitlist open</span>
-      <div class="chips" role="group" aria-label="Filter by fit">
-        <button class="chip" aria-pressed="true" data-f="all">All fits</button>
-        <button class="chip" aria-pressed="false" data-f="signature">The Signature Fit</button>
-        <button class="chip" aria-pressed="false" data-f="flare">The Studio Flare</button>
-      </div>
+      <span class="pill">Pre-launch &middot; 2 styles</span>
     </div>
-    <div class="pgrid">
-      <a class="pc rv" href="product.html" data-fit="signature">
-        <div class="ph">
-          <span class="badge">Waitlist</span>
-          <img class="a" src="img/signature-front.jpg" alt="The Signature Fit, front view" width="487" height="847">
-          <img class="b" src="img/signature-back.jpg" alt="The Signature Fit, back view" width="465" height="877" loading="lazy">
-          <span class="quick">Join the waitlist</span>
-        </div>
-        <div class="meta">
-          <div><h3>The Signature Fit</h3><p class="sub">Close-fitting utility leggings.</p></div>
-          <div class="price">Price to be confirmed</div>
-        </div>
-      </a>
-      <a class="pc rv d1" id="flare" href="product.html" data-fit="flare">
-        <div class="ph">
-          <span class="badge">Waitlist</span>
-          <img class="a" src="img/flare-runway.jpg" alt="The Studio Flare, front view" width="487" height="847">
-          <img class="b" src="img/studio-flare.jpg" alt="The Studio Flare on set" width="915" height="615" loading="lazy" style="object-position:62% 50%">
-          <span class="quick">Join the waitlist</span>
-        </div>
-        <div class="meta">
-          <div><h3>The Studio Flare</h3><p class="sub">A flattering flared silhouette.</p></div>
-          <div class="price">Price to be confirmed</div>
-        </div>
-      </a>
+    <div class="bento rv" id="flare">
+      <a class="tile s7 r2 split" href="product.html"><span class="imgs"><img src="img/signature-front-2.jpg" alt="The Signature Fit, front view" width="465" height="877"><img src="img/signature-back.jpg" alt="The Signature Fit, back view" width="465" height="877" loading="lazy"></span><span class="tg">Pre-launch</span><span class="cap"><h3>The Signature Fit</h3><p>Close-fitting utility leggings.</p><span class="pr">Price to be confirmed</span></span></a>
+      {tile("s5 r2","product.html#flare","img/flare-runway.jpg","The Studio Flare, front view","The Studio Flare","A flattering flared silhouette.","Pre-launch",True,"50% 20%")}
+      {tile("s4","product.html","img/details.jpg","Utility belt loops, size label and pocket panel","The details","Belt loops, woven label, neoprene panels","","")}
+      {tile("s4","index.html#journal","img/studio-flare.jpg","The Studio Flare worn on set","On set","Both fits in motion","","","60% 50%")}
+      {tile("s4","index.html#essentials","img/essentials.jpg","SLAQS brush set, towel, cleanser and wipes","Artist&rsquo;s Essentials","Future range","Coming soon","")}
     </div>
   </div>
 </section>
@@ -356,10 +333,11 @@ def collection():
       <div><span class="eyebrow on-dark">Coming next</span><h2 class="h-lg">The Artist&rsquo;s <em>Essentials.</em></h2></div>
       <p class="lead" style="margin:0;color:#d8c9cc">A future collection of professional beauty accessories. Register your interest and we&rsquo;ll let you know first.</p>
     </div>
-    <div class="cards3">
-      <a class="acard rv" href="index.html#waitlist"><div class="ph"><img src="img/brush-set.jpg" alt="Professional brush set" width="592" height="562" loading="lazy"></div><h3>Professional brush set</h3><span class="st">Coming soon</span><br><span class="tlink on-dark">Register interest {ARROW}</span></a>
-      <a class="acard rv d1" href="index.html#waitlist"><div class="ph"><img src="img/carry-bag.jpg" alt="Artist's carry bag" width="592" height="562" loading="lazy"></div><h3>Artist&rsquo;s carry bag</h3><span class="st">Coming soon</span><br><span class="tlink on-dark">Register interest {ARROW}</span></a>
-      <a class="acard rv d2" href="index.html#waitlist"><div class="ph"><img src="img/brush-roll.jpg" alt="Roll-up brush organiser" width="592" height="562" loading="lazy"></div><h3>Roll-up brush organiser</h3><span class="st">Coming soon</span><br><span class="tlink on-dark">Register interest {ARROW}</span></a>
+    <div class="bento rv">
+      {tile("s3 r2","index.html#waitlist","img/brush-set.jpg","Professional brush set","Professional brush set","","Coming soon","","30% 50%")}
+      {tile("s5","index.html#waitlist","img/carry-bag.jpg","Artist's carry bag","Artist&rsquo;s carry bag","","Coming soon","")}
+      {tile("s4","index.html#waitlist","img/brush-roll.jpg","Roll-up brush organiser","Roll-up brush organiser","","Coming soon","")}
+      {tile("s9","index.html#waitlist","img/finishing.jpg","Makeup bag, towel, brush cleanser and wipes","The finishing touches","Makeup bags, artist towels, wipes and brush cleansing essentials","Wish list","","50% 40%")}
     </div>
   </div>
 </section>
@@ -469,15 +447,11 @@ def product():
       <div><span class="eyebrow">Complete the look</span><h2 class="h-lg">Also in the <em>collection.</em></h2></div>
       <a class="tlink" href="collection.html">View all {ARROW}</a>
     </div>
-    <div class="pgrid">
-      <a class="pc rv" href="collection.html#flare">
-        <div class="ph"><span class="badge">Waitlist</span><img class="a" src="img/flare-runway.jpg" alt="The Studio Flare" width="487" height="847" loading="lazy"><img class="b" src="img/studio-flare.jpg" alt="" aria-hidden="true" width="915" height="615" loading="lazy" style="object-position:62% 50%"></div>
-        <div class="meta"><div><h3>The Studio Flare</h3><p class="sub">A flattering flared silhouette.</p></div><div class="price">Price to be confirmed</div></div>
-      </a>
-      <a class="pc rv d1" href="index.html#essentials">
-        <div class="ph"><span class="badge" style="background:var(--ink)">Coming soon</span><img class="a" src="img/essentials.jpg" alt="The Artist's Essentials accessories" width="1077" height="952" loading="lazy" style="object-position:50% 50%"></div>
-        <div class="meta"><div><h3>The Artist&rsquo;s Essentials</h3><p class="sub">Professional beauty accessories. Register your interest.</p></div></div>
-      </a>
+    <div class="bento rv">
+      {tile("s5 r2","collection.html#flare","img/flare-runway.jpg","The Studio Flare","The Studio Flare","A flattering flared silhouette.","Pre-launch",True,"50% 20%")}
+      {tile("s7","index.html#essentials","img/essentials.jpg","The Artist's Essentials accessories","The Artist&rsquo;s Essentials","Professional beauty accessories","Coming soon","")}
+      {tile("s4","collection.html","img/studio-walk.jpg","Artists in SLAQS on set","The full collection","Both fits","","","55% 50%")}
+      {tile("s3","index.html#journal","img/studio-pose.jpg","Posing on set","Journal","Behind the scenes","","")}
     </div>
   </div>
 </section>
