@@ -11,13 +11,13 @@
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -5% 0px'});
     rv.forEach(function(el){io.observe(el)});
   }else rv.forEach(function(el){el.classList.add('on')});
-  // waitlist forms (demo only: wire to the email platform on build)
-  [].forEach.call(d.querySelectorAll('[data-waitlist]'),function(f){
+  // newsletter forms (demo only: wire to the email platform on build)
+  [].forEach.call(d.querySelectorAll('[data-signup]'),function(f){
     f.addEventListener('submit',function(e){
       e.preventDefault();
       var em=f.querySelector('input[type=email]'),cs=f.querySelector('input[name=consent]'),m=f.querySelector('.msg');
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){m.textContent='Please enter a valid email address.';em.focus();return}
-      if(!cs.checked){m.textContent='Please tick the consent box to join the waitlist.';cs.focus();return}
+      if(!cs.checked){m.textContent='Please tick the consent box to subscribe.';cs.focus();return}
       m.textContent='';
       var sz=d.querySelector('.szrow .sz:not(.sw)[aria-pressed=true]'),om=f.querySelector('[data-okmsg]');
       if(om&&sz)om.textContent='We’ll be in touch about the Signature Fit in size '+sz.textContent+'.';

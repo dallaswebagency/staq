@@ -245,7 +245,7 @@ p{margin:0}
 .jcard:hover .jimg img{transform:scale(1.06)}
 .tagpill{position:absolute;left:14px;bottom:14px;background:#fff;color:var(--wine);font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;box-shadow:var(--shadow)}
 
-/* waitlist card + forms */
+/* signup card + forms */
 .wl-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);background:var(--blush);border:1px solid var(--blush2);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow)}
 .wl-card.slim{grid-template-columns:1fr;text-align:center}
 .wl-card.slim .wl-copy{align-items:center}
@@ -497,3 +497,42 @@ p{margin:0}
 }
 @media (max-width:420px){.pgrid4,.pgrid3{grid-template-columns:1fr}.circles{gap:16px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* cart (sample) */
+.cart-btn{position:relative}
+.cart-n{position:absolute;top:1px;right:-1px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--red);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;line-height:1;border:2px solid #fff}
+.cart-n[hidden]{display:none}
+.cart-n.bump{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.45)}}
+.cart-ov{position:fixed;inset:0;z-index:200;background:rgba(28,20,22,.55);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.cart-ov.open{opacity:1;visibility:visible;transition:opacity .35s}
+.cart{position:fixed;top:0;right:0;bottom:0;z-index:210;width:min(440px,100vw);background:#fff;display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s;box-shadow:-30px 0 60px -30px rgba(0,0,0,.5)}
+.cart.open{transform:none;visibility:visible;transition:transform .45s var(--ease),visibility 0s}
+.cart-h{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.cart-h h2{font-size:1.5rem}
+.cart-x{width:44px;height:44px;border-radius:50%;border:0;background:var(--blush);color:var(--wine);font-size:26px;line-height:1}
+.cart-x:hover{background:var(--blush2)}
+.cart-body{flex:1;overflow-y:auto;padding:8px 24px}
+.cart-empty{text-align:center;padding:60px 10px;display:grid;gap:20px;justify-items:center;color:var(--mute)}
+.ci{display:grid;grid-template-columns:84px 1fr 32px;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.ci-img{display:block;width:84px;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:#f1f1f3}
+.ci-img img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.ci-b b{display:block;font-family:var(--display);color:var(--wine);font-size:1.05rem;line-height:1.25}
+.ci-b small{color:var(--mute);font-size:14px}
+.ci-r{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.cq{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:999px;height:38px}
+.cq button{width:34px;height:100%;border:0;background:none;font-size:18px;color:var(--wine);border-radius:999px}
+.cq button:hover{background:var(--blush)}
+.cq span{min-width:22px;text-align:center;font-weight:700;font-size:14.5px}
+.ci-p{font-family:var(--display);font-weight:600;color:var(--wine);font-size:1.1rem}
+.ci-x{width:32px;height:32px;border:0;background:none;font-size:22px;color:var(--mute);border-radius:50%}
+.ci-x:hover{background:var(--blush);color:var(--red-d)}
+.cart-f{padding:18px 24px 24px;border-top:1px solid var(--line);background:var(--cream)}
+.cart-f:empty{display:none}
+.cart-sub{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;color:var(--wine)}
+.cart-sub b{font-family:var(--display);font-size:1.6rem}
+.cart-note{font-size:13px;color:var(--mute);margin:6px 0 14px}
+.cart-msg{font-size:14px;color:var(--red-d);font-weight:600;margin-top:10px;min-height:0}
+.cart-cont{display:block;margin:12px auto 0;background:none;border:0;text-decoration:underline;text-underline-offset:3px;font-weight:700;color:var(--wine)}
+.sz-err{color:var(--red-d);font-weight:700;font-size:14.5px;margin-top:10px}
+.sz-err[hidden]{display:none}

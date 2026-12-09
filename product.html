@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Signature Fit | SLAQS Originals</title>
-<meta name="description" content="Close-fitting utility leggings in black, designed for movement with considered storage and a removable utility belt. Join the waitlist.">
-<meta name="claude:search" content="Pre-launch ecommerce website concept for SLAQS Originals, a professional clothing and accessories brand for makeup artists. Browse the home, collection and product pages.">
+<meta name="description" content="Close-fitting utility leggings in black, designed for movement with considered storage and a removable utility belt. Add it to your cart.">
+<meta name="claude:search" content="Ecommerce website concept for SLAQS Originals, a professional clothing and accessories brand for makeup artists. Browse the home, collection and product pages.">
 <meta name="theme-color" content="#2a0d14">
 <meta property="og:title" content="The Signature Fit | SLAQS Originals">
-<meta property="og:description" content="Close-fitting utility leggings in black, designed for movement with considered storage and a removable utility belt. Join the waitlist.">
+<meta property="og:description" content="Close-fitting utility leggings in black, designed for movement with considered storage and a removable utility belt. Add it to your cart.">
 <meta property="og:image" content="img/hero-trio.jpg">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -17,15 +17,14 @@
 </head>
 <body data-page="product">
 <a class="skip" href="#main">Skip to content</a>
-<div class="bar">Pre-launch &middot; Join the waitlist for first access <a href="index.html#waitlist">Sign up</a></div>
+<div class="bar">New in: The Signature Fit and The Studio Flare <a href="collection.html">Shop now</a></div>
 <header class="hdr">
   <div class="wrap hdr-in">
     <a class="logo" href="index.html" aria-label="SLAQS Originals home"><img src="img/logo-dark.png" alt="SLAQS Originals" width="106" height="46"></a>
     <nav class="nav" aria-label="Main"><a href="collection.html">Collection</a><a href="product.html" aria-current="page">The Signature Fit</a><a href="collection.html#flare">The Studio Flare</a><a href="collection.html#essentials">Artist&rsquo;s Essentials</a><a href="index.html#story">Our Story</a><a href="index.html#journal">Journal</a></nav>
     <div class="hdr-act">
       <button class="ib srch-btn" type="button" aria-label="Search" aria-expanded="false" aria-controls="srch"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
-      <a class="ib" href="index.html#waitlist" aria-label="Wish list: join the waitlist"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></a>
-      <a class="btn btn-red btn-sm hdr-cta" href="index.html#waitlist">Join the waitlist</a>
+      <button class="ib cart-btn" type="button" aria-label="Open cart" data-cart-open><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.2 11h10.2l2-8H6.3"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><span class="cart-n" data-cart-n hidden>0</span></button>
       <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -35,7 +34,7 @@
     <div class="srch-res" aria-live="polite"></div>
   </div></div>
 </header>
-<div class="drawer" id="drawer" aria-hidden="true"><a class="m" href="collection.html">Collection</a><a class="m" href="product.html">The Signature Fit</a><a class="m" href="collection.html#flare">The Studio Flare</a><a class="m" href="collection.html#essentials">Artist&rsquo;s Essentials</a><a class="m" href="index.html#story">Our Story</a><a class="m" href="index.html#journal">Journal</a><a class="btn btn-red" href="index.html#waitlist">Join the waitlist <span class="ar" aria-hidden="true">&rarr;</span></a></div>
+<div class="drawer" id="drawer" aria-hidden="true"><a class="m" href="collection.html">Collection</a><a class="m" href="product.html">The Signature Fit</a><a class="m" href="collection.html#flare">The Studio Flare</a><a class="m" href="collection.html#essentials">Artist&rsquo;s Essentials</a><a class="m" href="index.html#story">Our Story</a><a class="m" href="index.html#journal">Journal</a><button type="button" class="btn btn-red" data-cart-open>View cart <span class="ar" aria-hidden="true">&rarr;</span></button></div>
 <main id="main">
 
 <section class="pdp-top">
@@ -64,17 +63,10 @@
 
         <div class="buy">
           <div class="qty" aria-label="Quantity"><button type="button" aria-label="Decrease quantity" data-q="-1">&minus;</button><span data-qv>1</span><button type="button" aria-label="Increase quantity" data-q="1">+</button></div>
-          <button type="button" class="btn btn-red btn-lg" data-wl>Join the waitlist</button>
+          <button type="button" class="btn btn-red btn-lg" data-add data-pdp data-id="signature" data-name="The Signature Fit" data-price="79" data-img="img/signature-front-2.jpg" data-href="product.html">Add to cart</button>
         </div>
-        <div class="wl-form" hidden>
-          <form class="form" data-waitlist data-size novalidate>
-            <div class="field"><input type="email" id="pp-email" name="email" placeholder="Email address" autocomplete="email" aria-label="Email address" required><button class="btn btn-ink" type="submit">Notify me</button></div>
-            <label class="consent"><input type="checkbox" name="consent" required><span>I agree to receive launch news from SLAQS Originals and can unsubscribe at any time. <a href="#">Privacy policy</a></span></label>
-            <div class="msg" role="alert" aria-live="polite"></div>
-            <div class="ok" role="status"><b>You&rsquo;re on the list.</b><span data-okmsg>We&rsquo;ll be in touch about the Signature Fit.</span></div>
-          </form>
-        </div>
-        <div class="infobox">Pre-launch. Sizes, delivery and returns are being finalised, so join the waitlist and we will tell you the moment it is available.</div>
+        <p class="sz-err" role="alert" hidden>Please choose a size first.</p>
+        <div class="infobox">Sample design. Prices are placeholders, and sizes, delivery and returns are to be confirmed.</div>
 
         <ul class="ticks">
           <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Heavyweight stretch fabric with brushed interior</li>
@@ -184,7 +176,7 @@
     <h3><a href="collection.html#essentials">Professional brush set</a></h3>
     <p class="pc-sub">Rose gold brushes in a zipped velvet case</p>
     <div class="pc-price">£49</div>
-    <a class="btn btn-outline btn-block" href="collection.html#essentials">Join the waitlist</a>
+    <button type="button" class="btn btn-outline btn-block" data-add data-id="brush" data-name="Professional brush set" data-price="49" data-img="img/brush-set.jpg" data-href="collection.html#essentials">Add to cart</button>
   </div>
 </article>
       <article class="pcard" data-pcard data-id="bag" data-cat="essentials" data-price="69" data-i="2">
@@ -200,7 +192,7 @@
     <h3><a href="collection.html#essentials">Artist’s carry bag</a></h3>
     <p class="pc-sub">Brush storage and room for the kit</p>
     <div class="pc-price">£69</div>
-    <a class="btn btn-outline btn-block" href="collection.html#essentials">Join the waitlist</a>
+    <button type="button" class="btn btn-outline btn-block" data-add data-id="bag" data-name="Artist’s carry bag" data-price="69" data-img="img/carry-bag.jpg" data-href="collection.html#essentials">Add to cart</button>
   </div>
 </article>
       <article class="pcard" data-pcard data-id="roll" data-cat="essentials" data-price="34" data-i="3">
@@ -216,7 +208,7 @@
     <h3><a href="collection.html#essentials">Roll-up brush organiser</a></h3>
     <p class="pc-sub">A roll-up case for the tools of the trade</p>
     <div class="pc-price">£34</div>
-    <a class="btn btn-outline btn-block" href="collection.html#essentials">Join the waitlist</a>
+    <button type="button" class="btn btn-outline btn-block" data-add data-id="roll" data-name="Roll-up brush organiser" data-price="34" data-img="img/brush-roll.jpg" data-href="collection.html#essentials">Add to cart</button>
   </div>
 </article>
     </div>
@@ -224,7 +216,7 @@
 </section>
 
 </main>
-<div class="sticky-bar" id="sticky"><div class="wrap"><b>The Signature Fit, £79</b><a class="btn btn-red" href="#buy" data-jump>Join the waitlist</a></div></div>
+<div class="sticky-bar" id="sticky"><div class="wrap"><b>The Signature Fit, £79</b><button type="button" class="btn btn-red" data-add data-pdp data-id="signature" data-name="The Signature Fit" data-price="79" data-img="img/signature-front-2.jpg" data-href="product.html">Add to cart</button></div></div>
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr-top">
@@ -243,18 +235,18 @@
         <li><a href="product.html#size">Size guide</a></li>
         <li><a href="product.html#reviews">Ratings &amp; reviews</a></li>
         <li><a href="collection.html#faq">Fit questions</a></li>
-        <li><a href="index.html#waitlist">Join the waitlist</a></li></ul></div>
+        <li><a href="#" data-cart-open>View cart</a></li></ul></div>
       <div><h4>The brand</h4><ul>
         <li><a href="index.html#story">Our Story</a></li>
         <li><a href="index.html#innovation">Function meets fashion</a></li>
         <li><a href="index.html#journal">Journal</a></li>
         <li><a href="#">Contact</a></li></ul></div>
       <div class="ft-news"><h4>New drops, first</h4>
-        <form class="form mini" data-waitlist novalidate>
+        <form class="form mini" data-signup novalidate>
           <div class="field"><input type="email" id="ft-email" name="email" placeholder="Email address" autocomplete="email" aria-label="Email address" required><button class="btn btn-red btn-sm" type="submit">Sign up</button></div>
-          <label class="consent"><input type="checkbox" name="consent" required><span>I agree to receive launch news and can unsubscribe at any time.</span></label>
+          <label class="consent"><input type="checkbox" name="consent" required><span>I agree to receive news and can unsubscribe at any time.</span></label>
           <div class="msg" role="alert" aria-live="polite"></div>
-          <div class="ok" role="status"><b>You&rsquo;re on the list.</b><span>Thank you.</span></div>
+          <div class="ok" role="status"><b>You&rsquo;re subscribed.</b><span>Thank you.</span></div>
         </form>
       </div>
     </div>

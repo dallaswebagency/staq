@@ -23,22 +23,22 @@ def seed_stats():
 AVG, TOTAL = seed_stats()
 
 PRODUCTS = {
-    "signature": dict(name="The Signature Fit", sub="Close-fitting utility leggings", color="Black", price="£79", href="product.html", cat="leggings", badge="New in", cta="Choose size",
+    "signature": dict(name="The Signature Fit", sub="Close-fitting utility leggings", color="Black", price="£79", href="product.html", cat="leggings", badge="New in",
         imgs=["img/signature-front-2.jpg", "img/signature-back.jpg", "img/signature-front.jpg", "img/details.jpg"],
         alts=["The Signature Fit, front view", "The Signature Fit, back view", "The Signature Fit, studio view", "Details: belt loops, woven label and neoprene panel"], pos="50% 12%", fit="contain"),
-    "flare": dict(name="The Studio Flare", sub="A flattering flared silhouette", color="Black", price="£85", href="product.html", cat="leggings", badge="New in", cta="Choose size",
+    "flare": dict(name="The Studio Flare", sub="A flattering flared silhouette", color="Black", price="£85", href="product.html", cat="leggings", badge="New in",
         imgs=["img/flare-runway.jpg", "img/studio-flare.jpg", "img/studio-walk.jpg"],
         alts=["The Studio Flare, front view", "The Studio Flare worn on set", "The Studio Flare in motion on set"], pos="50% 15%", fit="cover"),
-    "brush": dict(name="Professional brush set", sub="Rose gold brushes in a zipped velvet case", color="", price="£49", href="collection.html#essentials", cat="essentials", badge="", cta="Join the waitlist",
+    "brush": dict(name="Professional brush set", sub="Rose gold brushes in a zipped velvet case", color="", price="£49", href="collection.html#essentials", cat="essentials", badge="",
         imgs=["img/brush-set.jpg", "img/essentials.jpg"],
         alts=["Professional brush set in a zipped case", "Brush set with towel, cleanser and wipes"], pos="40% 50%", fit="cover"),
-    "bag": dict(name="Artist’s carry bag", sub="Brush storage and room for the kit", color="", price="£69", href="collection.html#essentials", cat="essentials", badge="", cta="Join the waitlist",
+    "bag": dict(name="Artist’s carry bag", sub="Brush storage and room for the kit", color="", price="£69", href="collection.html#essentials", cat="essentials", badge="",
         imgs=["img/carry-bag.jpg", "img/finishing.jpg"],
         alts=["Artist's carry bag, open with brush storage", "Makeup bag with towel, cleanser and wipes"], pos="50% 50%", fit="cover"),
-    "roll": dict(name="Roll-up brush organiser", sub="A roll-up case for the tools of the trade", color="", price="£34", href="collection.html#essentials", cat="essentials", badge="", cta="Join the waitlist",
+    "roll": dict(name="Roll-up brush organiser", sub="A roll-up case for the tools of the trade", color="", price="£34", href="collection.html#essentials", cat="essentials", badge="",
         imgs=["img/brush-roll.jpg", "img/essentials.jpg"],
         alts=["Roll-up brush organiser", "Brush set with towel, cleanser and wipes"], pos="45% 50%", fit="cover"),
-    "finish": dict(name="The finishing touches set", sub="Towel, cleanser and wipes", color="", price="£29", href="collection.html#essentials", cat="essentials", badge="", cta="Join the waitlist",
+    "finish": dict(name="The finishing touches set", sub="Towel, cleanser and wipes", color="", price="£29", href="collection.html#essentials", cat="essentials", badge="",
         imgs=["img/finishing.jpg", "img/essentials.jpg"],
         alts=["Makeup bag with towel, cleanser and wipes", "Brush set with towel, cleanser and wipes"], pos="50% 50%", fit="cover"),
 }
@@ -60,6 +60,7 @@ def ico(n, cls="ic"):
      "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
      "truck": '<path d="M2 6h11v10H2zM13 10h4l3 3v3h-7zM6 18.5a1.5 1.5 0 1 0 .01 0M16 18.5a1.5 1.5 0 1 0 .01 0"/>',
      "care": '<path d="M4 8l4-3 4 2 4-2 4 3-2.5 3L16 10v9H8v-9l-1.5 1z"/>',
+     "cart": '<path d="M3 4h2.2l2.2 11h10.2l2-8H6.3"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>',
      "star": '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
     }[n]
     return f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
@@ -75,7 +76,7 @@ def head(title, desc, page):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="claude:search" content="Pre-launch ecommerce website concept for SLAQS Originals, a professional clothing and accessories brand for makeup artists. Browse the home, collection and product pages.">
+<meta name="claude:search" content="Ecommerce website concept for SLAQS Originals, a professional clothing and accessories brand for makeup artists. Browse the home, collection and product pages.">
 <meta name="theme-color" content="#2a0d14">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -108,17 +109,16 @@ def header(active):
         '<a class="m" href="collection.html#essentials">Artist&rsquo;s Essentials</a>',
         '<a class="m" href="index.html#story">Our Story</a>',
         '<a class="m" href="index.html#journal">Journal</a>',
-        f'<a class="btn btn-red" href="index.html#waitlist">Join the waitlist {ARROW}</a>',
+        f'<button type="button" class="btn btn-red" data-cart-open>View cart {ARROW}</button>',
     ])
-    return f'''<div class="bar">Pre-launch &middot; Join the waitlist for first access <a href="index.html#waitlist">Sign up</a></div>
+    return f'''<div class="bar">New in: The Signature Fit and The Studio Flare <a href="collection.html">Shop now</a></div>
 <header class="hdr">
   <div class="wrap hdr-in">
     <a class="logo" href="index.html" aria-label="SLAQS Originals home"><img src="img/logo-dark.png" alt="SLAQS Originals" width="106" height="46"></a>
     <nav class="nav" aria-label="Main">{nav}</nav>
     <div class="hdr-act">
       <button class="ib srch-btn" type="button" aria-label="Search" aria-expanded="false" aria-controls="srch">{ico('search')}</button>
-      <a class="ib" href="index.html#waitlist" aria-label="Wish list: join the waitlist">{ico('heart')}</a>
-      <a class="btn btn-red btn-sm hdr-cta" href="index.html#waitlist">Join the waitlist</a>
+      <button class="ib cart-btn" type="button" aria-label="Open cart" data-cart-open>{ico('cart')}<span class="cart-n" data-cart-n hidden>0</span></button>
       <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -131,15 +131,15 @@ def header(active):
 <div class="drawer" id="drawer" aria-hidden="true">{mob}</div>
 '''
 
-def waitlist_form(idp, label="Keep me in the loop"):
-    return f'''<form class="form" data-waitlist novalidate>
+def signup_form(idp, label="Subscribe"):
+    return f'''<form class="form" data-signup novalidate>
   <div class="field">
     <input type="email" id="{idp}-email" name="email" placeholder="Email address" autocomplete="email" aria-label="Email address" required>
     <button class="btn btn-ink" type="submit">{label}</button>
   </div>
-  <label class="consent"><input type="checkbox" name="consent" required><span>I agree to receive launch news and first looks from SLAQS Originals, and understand I can unsubscribe at any time. <a href="#">Privacy policy</a></span></label>
+  <label class="consent"><input type="checkbox" name="consent" required><span>I agree to receive news and first looks from SLAQS Originals, and understand I can unsubscribe at any time. <a href="#">Privacy policy</a></span></label>
   <div class="msg" role="alert" aria-live="polite"></div>
-  <div class="ok" role="status"><b>You&rsquo;re on the list.</b><span>We&rsquo;ll be in touch with first looks and launch news.</span></div>
+  <div class="ok" role="status"><b>You&rsquo;re subscribed.</b><span>We&rsquo;ll send first looks and new drops.</span></div>
 </form>'''
 
 def footer():
@@ -161,18 +161,18 @@ def footer():
         <li><a href="product.html#size">Size guide</a></li>
         <li><a href="product.html#reviews">Ratings &amp; reviews</a></li>
         <li><a href="collection.html#faq">Fit questions</a></li>
-        <li><a href="index.html#waitlist">Join the waitlist</a></li></ul></div>
+        <li><a href="#" data-cart-open>View cart</a></li></ul></div>
       <div><h4>The brand</h4><ul>
         <li><a href="index.html#story">Our Story</a></li>
         <li><a href="index.html#innovation">Function meets fashion</a></li>
         <li><a href="index.html#journal">Journal</a></li>
         <li><a href="#">Contact</a></li></ul></div>
       <div class="ft-news"><h4>New drops, first</h4>
-        <form class="form mini" data-waitlist novalidate>
+        <form class="form mini" data-signup novalidate>
           <div class="field"><input type="email" id="ft-email" name="email" placeholder="Email address" autocomplete="email" aria-label="Email address" required><button class="btn btn-red btn-sm" type="submit">Sign up</button></div>
-          <label class="consent"><input type="checkbox" name="consent" required><span>I agree to receive launch news and can unsubscribe at any time.</span></label>
+          <label class="consent"><input type="checkbox" name="consent" required><span>I agree to receive news and can unsubscribe at any time.</span></label>
           <div class="msg" role="alert" aria-live="polite"></div>
-          <div class="ok" role="status"><b>You&rsquo;re on the list.</b><span>Thank you.</span></div>
+          <div class="ok" role="status"><b>You&rsquo;re subscribed.</b><span>Thank you.</span></div>
         </form>
       </div>
     </div>
@@ -198,6 +198,10 @@ def pcard(pid, badge=None, cta=None, ratio="4/5", idx=0):
     b = badge if badge is not None else p["badge"]
     btag = f'<span class="badge">{b}</span>' if b else ""
     sub = p["sub"] + (f' &middot; {p["color"]}' if p["color"] else "")
+    if p["cat"] == "leggings":
+        act = f'<a class="btn btn-outline btn-block" href="{p["href"]}">Choose size</a>'
+    else:
+        act = f'<button type="button" class="btn btn-outline btn-block" data-add data-id="{pid}" data-name="{p["name"]}" data-price="{p["price"][1:]}" data-img="{imgs[0]}" data-href="{p["href"]}">Add to cart</button>'
     return f'''<article class="pcard" data-pcard data-id="{pid}" data-cat="{p["cat"]}" data-price="{p["price"][1:]}" data-i="{idx}">
   <div class="pc-main fit-{p["fit"]}" style="aspect-ratio:{ratio}">
     <a class="pc-link" href="{p["href"]}" aria-label="{p["name"]}"></a>
@@ -211,7 +215,7 @@ def pcard(pid, badge=None, cta=None, ratio="4/5", idx=0):
     <h3><a href="{p["href"]}">{p["name"]}</a></h3>
     <p class="pc-sub">{sub}</p>
     <div class="pc-price">{p["price"]}</div>
-    <a class="btn btn-outline btn-block" href="{p["href"]}">{cta or p["cta"]}</a>
+    {act}
   </div>
 </article>'''
 
@@ -224,7 +228,7 @@ def sample_reviews():
 # ---------------------------------------------------------------- HOME
 def home():
     t = "SLAQS Originals | Professional clothing for makeup artists"
-    d = "Created by an artist. Designed for artists. Close-fitting and flared utility leggings with built-in storage, plus The Artist's Essentials. Join the waitlist."
+    d = "Created by an artist. Designed for artists. Close-fitting and flared utility leggings with built-in storage, plus The Artist's Essentials. Add it to your cart."
     h = head(t, d, "home") + header("home")
     h += f'''<main id="main">
 
@@ -234,7 +238,7 @@ def home():
       <span class="eyebrow">Created by an artist. Designed for artists.</span>
       <h1>Creativity never stands still.</h1>
       <p class="lead">Professional clothing and accessories inspired by life behind the scenes. Fashion meets function, without compromise.</p>
-      <div class="ctas"><a class="btn btn-ink" href="collection.html">Shop the collection</a><a class="btn btn-outline" href="#waitlist">Join the waitlist</a></div>
+      <div class="ctas"><a class="btn btn-ink" href="collection.html">Shop the collection</a><a class="btn btn-outline" href="product.html">View The Signature Fit</a></div>
       <div class="hero-rate"><span class="stars"><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span><i style="width:{AVG/5*100:.0f}%">&#9733;&#9733;&#9733;&#9733;&#9733;</i></span><b>{AVG}</b><span>from {TOTAL} sample ratings</span></div>
     </div>
     <div class="hero-card">
@@ -351,16 +355,16 @@ def home():
   </div>
 </section>
 
-<section class="sec" id="waitlist">
+<section class="sec" id="newsletter">
   <div class="wrap">
     <div class="wl-card rv">
       <div class="wl-copy">
-        <span class="eyebrow">Join the waitlist</span>
+        <span class="eyebrow">Newsletter</span>
         <h2>Something original is coming.</h2>
-        <p class="lead">Be the first to hear about launch dates, first looks and The Artist&rsquo;s Essentials.</p>
-        {waitlist_form("wl")}
+        <p class="lead">Be the first to hear about new drops, first looks and The Artist&rsquo;s Essentials.</p>
+        {signup_form("wl")}
       </div>
-      <div class="wl-img"><img src="img/waitlist.jpg" alt="SLAQS utility leggings and accessories" width="900" height="900" loading="lazy"></div>
+      <div class="wl-img"><img src="img/signup.jpg" alt="SLAQS utility leggings and accessories" width="900" height="900" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -372,7 +376,7 @@ def home():
 # ---------------------------------------------------------------- COLLECTION
 def collection():
     t = "The Collection | SLAQS Originals"
-    d = "Two silhouettes, one purpose. The Signature Fit and The Studio Flare utility leggings, plus The Artist's Essentials. Join the waitlist."
+    d = "Two silhouettes, one purpose. The Signature Fit and The Studio Flare utility leggings, plus The Artist's Essentials. Add it to your cart."
     order = ["signature", "flare", "brush", "bag", "roll", "finish"]
     cards = "\n      ".join(pcard(pid, idx=i) for i, pid in enumerate(order))
     h = head(t, d, "collection") + header("collection")
@@ -419,9 +423,9 @@ def collection():
   <div class="wrap narrow">
     <h2 class="center">Fit questions</h2>
     <div class="faq">
-      <details><summary>How do the sizes work?</summary><p>The full size range and guide are being finalised for launch. Pick a size on the product page and join the waitlist, and we will tell you as soon as it is confirmed.</p></details>
+      <details><summary>How do the sizes work?</summary><p>Pick your size on the product page before adding to cart. The sizes shown are placeholders, and the final range and size guide are to be confirmed.</p></details>
       <details><summary>What are the utility details?</summary><p>Heavyweight stretch fabric with a brushed interior, neoprene-backed knee and pocket panels, dedicated brush storage and a removable, modular utility belt.</p></details>
-      <details><summary>Can I join the waitlist for a specific size?</summary><p>Yes. Choose your usual size on the product page, then join the waitlist. Sizes are optional, so you can also join without one.</p></details>
+      <details><summary>Is this a live store?</summary><p>No. This is a sample design. The cart works, but checkout, prices, ratings and reviews are placeholders.</p></details>
     </div>
   </div>
 </section>
@@ -430,10 +434,10 @@ def collection():
   <div class="wrap">
     <div class="wl-card slim rv">
       <div class="wl-copy">
-        <span class="eyebrow">Join the waitlist</span>
+        <span class="eyebrow">Newsletter</span>
         <h2>Be first in line.</h2>
-        <p class="lead">First looks, launch news and The Artist&rsquo;s Essentials, straight to your inbox.</p>
-        {waitlist_form("cw")}
+        <p class="lead">First looks, new drops and The Artist&rsquo;s Essentials, straight to your inbox.</p>
+        {signup_form("cw")}
       </div>
     </div>
   </div>
@@ -446,7 +450,7 @@ def collection():
 # ---------------------------------------------------------------- PRODUCT
 def product():
     t = "The Signature Fit | SLAQS Originals"
-    d = "Close-fitting utility leggings in black, designed for movement with considered storage and a removable utility belt. Join the waitlist."
+    d = "Close-fitting utility leggings in black, designed for movement with considered storage and a removable utility belt. Add it to your cart."
     p = PRODUCTS["signature"]
     thumbs = "".join(f'<button type="button" class="gt{" on" if i == 0 else ""}" data-i="{i}" aria-label="Show image {i+1}: {a}"><img src="{s}" alt="" loading="lazy"></button>' for i, (s, a) in enumerate(zip(p["imgs"], p["alts"])))
     sizes = "".join(f'<button type="button" class="sz" aria-pressed="false">{s}</button>' for s in ["XS", "S", "M", "L", "XL", "2XL"])
@@ -479,17 +483,10 @@ def product():
 
         <div class="buy">
           <div class="qty" aria-label="Quantity"><button type="button" aria-label="Decrease quantity" data-q="-1">&minus;</button><span data-qv>1</span><button type="button" aria-label="Increase quantity" data-q="1">+</button></div>
-          <button type="button" class="btn btn-red btn-lg" data-wl>Join the waitlist</button>
+          <button type="button" class="btn btn-red btn-lg" data-add data-pdp data-id="signature" data-name="The Signature Fit" data-price="79" data-img="img/signature-front-2.jpg" data-href="product.html">Add to cart</button>
         </div>
-        <div class="wl-form" hidden>
-          <form class="form" data-waitlist data-size novalidate>
-            <div class="field"><input type="email" id="pp-email" name="email" placeholder="Email address" autocomplete="email" aria-label="Email address" required><button class="btn btn-ink" type="submit">Notify me</button></div>
-            <label class="consent"><input type="checkbox" name="consent" required><span>I agree to receive launch news from SLAQS Originals and can unsubscribe at any time. <a href="#">Privacy policy</a></span></label>
-            <div class="msg" role="alert" aria-live="polite"></div>
-            <div class="ok" role="status"><b>You&rsquo;re on the list.</b><span data-okmsg>We&rsquo;ll be in touch about the Signature Fit.</span></div>
-          </form>
-        </div>
-        <div class="infobox">Pre-launch. Sizes, delivery and returns are being finalised, so join the waitlist and we will tell you the moment it is available.</div>
+        <p class="sz-err" role="alert" hidden>Please choose a size first.</p>
+        <div class="infobox">Sample design. Prices are placeholders, and sizes, delivery and returns are to be confirmed.</div>
 
         <ul class="ticks">
           <li>{ico('check')}Heavyweight stretch fabric with brushed interior</li>
@@ -579,14 +576,14 @@ def product():
 </section>
 
 </main>
-<div class="sticky-bar" id="sticky"><div class="wrap"><b>The Signature Fit, {p["price"]}</b><a class="btn btn-red" href="#buy" data-jump>Join the waitlist</a></div></div>
+<div class="sticky-bar" id="sticky"><div class="wrap"><b>The Signature Fit, {p["price"]}</b><button type="button" class="btn btn-red" data-add data-pdp data-id="signature" data-name="The Signature Fit" data-price="79" data-img="img/signature-front-2.jpg" data-href="product.html">Add to cart</button></div></div>
 ''' + footer()
     return h
 
 # ---------------------------------------------------------------- JS
 def build_js():
     parts = []
-    for f in ["base.js", "rate.js", "search.js", "pcards.js", "shop.js"]:
+    for f in ["base.js", "rate.js", "search.js", "pcards.js", "cart.js", "shop.js"]:
         parts.append(open(os.path.join(ROOT, "js_src", f), encoding="utf-8").read())
     return "(function(){\n  var d=document;\n  var SEED=" + json.dumps(SEED) + ";\n" + "\n".join(parts) + "\n})();\n"
 
