@@ -184,6 +184,7 @@ def footer():
   </div>
 </footer>
 <script src="js/main.js"></script>
+<script src="js/fx.js" defer></script>
 </body>
 </html>
 '''
