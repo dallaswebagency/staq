@@ -77,7 +77,7 @@ def head(title, desc, page):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="claude:search" content="Ecommerce website concept for SLAQS Originals, a professional clothing and accessories brand for makeup artists. Browse the home, collection and product pages.">
-<meta name="theme-color" content="#2a0d14">
+<meta name="theme-color" content="#0e0c0d">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="img/hero-trio.jpg">
@@ -114,7 +114,7 @@ def header(active):
     return f'''<div class="bar">New in: The Signature Fit and The Studio Flare <a href="collection.html">Shop now</a></div>
 <header class="hdr">
   <div class="wrap hdr-in">
-    <a class="logo" href="index.html" aria-label="SLAQS Originals home"><img src="img/logo-dark.png" alt="SLAQS Originals" width="106" height="46"></a>
+    <a class="logo" href="index.html" aria-label="SLAQS Originals home"><img src="img/logo.png" alt="SLAQS Originals" width="106" height="46"></a>
     <nav class="nav" aria-label="Main">{nav}</nav>
     <div class="hdr-act">
       <button class="ib srch-btn" type="button" aria-label="Search" aria-expanded="false" aria-controls="srch">{ico('search')}</button>
@@ -240,6 +240,7 @@ def home():
       <p class="lead">Professional clothing and accessories inspired by life behind the scenes. Fashion meets function, without compromise.</p>
       <div class="ctas"><a class="btn btn-ink" href="collection.html">Shop the collection</a><a class="btn btn-outline" href="product.html">View The Signature Fit</a></div>
       <div class="hero-rate"><span class="stars"><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span><i style="width:{AVG/5*100:.0f}%">&#9733;&#9733;&#9733;&#9733;&#9733;</i></span><b>{AVG}</b><span>from {TOTAL} sample ratings</span></div>
+      <div class="hero-stats"><div><b>2</b><span>Silhouettes</span></div><div><b>6</b><span>Products</span></div><div><b>4</b><span>Utility details</span></div></div>
     </div>
     <div class="hero-card">
       <img src="img/hero-trio.jpg" alt="Three makeup artists in black SLAQS utility leggings and fitted tops" width="1077" height="952" fetchpriority="high">
@@ -286,7 +287,7 @@ def home():
   </div>
 </section>
 
-<section class="sec" id="innovation">
+<section class="sec dark" id="innovation">
   <div class="wrap split">
     <div class="photo rv"><img src="img/details.jpg" alt="Close-up details: belt loops, woven SLAQS label and neoprene pocket panels" width="1077" height="952" loading="lazy"></div>
     <div class="rv">
@@ -382,7 +383,7 @@ def collection():
     h = head(t, d, "collection") + header("collection")
     h += f'''<main id="main">
 
-<section class="chead">
+<section class="chead dark">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><i>/</i><span>Collection</span></nav>
     <div class="chead-in">

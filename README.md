@@ -1,6 +1,6 @@
 # SLAQS Originals: website concept (Home, Collection, Product)
 
-Static ecommerce concept for SLAQS Originals, built from the V4 website storyboard. The look and feel (friendly, shop-first, rounded cards and pill buttons) follows the Designed By Debz reference, restyled in SLAQS black, red and cream.
+Static ecommerce concept for SLAQS Originals, built from the V4 website storyboard. The look and feel (friendly, shop-first, rounded cards and pill buttons) follows the Designed By Debz reference, in a black, cream and gold palette with a lot of red.
 
 - `index.html` Home
 - `collection.html` Collection (6 products, filter chips, working sort, fit FAQ)
@@ -17,6 +17,6 @@ Static ecommerce concept for SLAQS Originals, built from the V4 website storyboa
 
 
 ## Versions
-- Root: V1, rounded shop-first look.
-- `v2/`: dark editorial look (black, cream, gold).
-- `v3/`: V1 layout in the V2 palette with more red.
+- Root: V1, rounded shop-first look in black, cream, gold and red.
+- `v2/`: the same layout in the earlier lighter SLAQS black, red and cream palette.
+- `v3/`: dark editorial look (Bodoni Moda and Manrope, black, cream, gold).

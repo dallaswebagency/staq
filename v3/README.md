@@ -1,4 +1,4 @@
-# SLAQS Originals: V3
+# SLAQS Originals: V3 (dark premium version)
 
-Version 1 layout (rounded, shop-first) in the Version 2 palette (black, cream, gold) with more red.
-Pages: `v3/index.html`, `v3/collection.html`, `v3/product.html`. Rebuild with `python3 v3/gen.py`.
+The dark, editorial design (Bodoni Moda and Manrope, black, cream, gold).
+Open `v3/index.html`, `v3/collection.html`, `v3/product.html`. Rebuild with `python3 v3/gen.py`.
