@@ -899,3 +899,7 @@ body{color:#1a1617}
   .pdp-rt{gap:18px}
   .ft-legal{gap:22px;flex-wrap:wrap}
 }
+
+/* finishing card sits on cream: use dark text colours */
+.finish .eyebrow{color:var(--red-d)}
+.finish .tlink{color:var(--ink);border-color:var(--red)}
